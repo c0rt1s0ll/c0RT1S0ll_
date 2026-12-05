@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <title>SUBJECT 010 — Dark Lab Archive</title>
+  <style>
+    :root{--bg:#141513;--panel:#1d1f1b;--panel2:#252822;--green:#45b874;--purple:#d49ae2;--text:#f2f0ec;--muted:#a5aaa1;--line:rgba(242,240,236,.14);--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}button,a{font:inherit}button{color:inherit}a{color:inherit}.hidden{display:none!important}.mono{font-family:var(--mono)}
+    .noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}.noise.active{animation:static .5s steps(2) both}@keyframes static{0%{opacity:0;transform:translateX(0)}20%{opacity:.52;transform:translateX(-2%)}45%{opacity:.24;transform:translateX(2%)}75%{opacity:.38;transform:translateY(-1%)}100%{opacity:0}}
+    .app{min-height:100vh}.topbar{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:rgba(20,21,19,.82);backdrop-filter:blur(14px);font:11px var(--mono);letter-spacing:.11em;color:var(--muted)}.brand{color:var(--green)}.live{display:flex;align-items:center;gap:8px}.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .page{display:none;min-height:100svh;padding:92px clamp(18px,5vw,64px) 48px;animation:appear .55s ease both}.page.active{display:flex}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.wrap{width:min(100%,1040px);margin:auto}.kicker{color:var(--green);font:12px var(--mono);letter-spacing:.15em}.muted{color:var(--muted)}.section-title{margin:8px 0 24px;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.05em}.section-title span{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 17px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;cursor:pointer;transition:.18s ease}.btn:hover{border-color:var(--green);transform:translateY(-2px)}.btn.primary{border-color:var(--green);background:var(--green);color:#101510;font-weight:750}.btn.purple{border-color:rgba(212,154,226,.5);color:var(--purple)}.btn.small{min-height:36px;padding:7px 12px;font-size:.86rem}.next-row{display:flex;justify-content:flex-end;margin-top:24px}.page-no{color:var(--muted);font:11px var(--mono);letter-spacing:.1em}
+    /* PAGE 01 — lab exterior */
+    #page1{position:relative;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(69,184,116,.13),transparent 38%),linear-gradient(180deg,#10120f 0%,#1b211b 58%,#111310 100%)}.stars{position:absolute;inset:0;opacity:.38;background-image:radial-gradient(#d9e7d8 1px,transparent 1px);background-size:61px 61px;mask-image:linear-gradient(to bottom,black,transparent 85%)}.lab-scene{position:absolute;inset:17% 0 0;display:flex;align-items:flex-end;justify-content:center;perspective:700px}.lab-building{position:relative;width:min(760px,88vw);height:min(53vh,460px);min-height:290px;border:1px solid rgba(137,160,139,.25);border-bottom:0;background:linear-gradient(180deg,rgba(44,55,45,.55),rgba(17,20,17,.92));clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);box-shadow:0 0 100px rgba(0,0,0,.7)}.lab-building:before{content:"";position:absolute;inset:9% 12%;border:1px solid rgba(69,184,116,.18);background:repeating-linear-gradient(90deg,transparent 0 13%,rgba(113,145,116,.09) 13.2% 13.5%,transparent 13.7% 25%)}.lab-sign{position:absolute;top:18%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c4cdbf;font:clamp(10px,1.4vw,14px) var(--mono);letter-spacing:.22em;text-shadow:0 0 12px var(--green)}.door{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:clamp(115px,20vw,190px);height:57%;border:1px solid rgba(69,184,116,.6);background:linear-gradient(90deg,rgba(8,12,9,.94),rgba(36,51,39,.96));box-shadow:0 0 34px rgba(69,184,116,.16),inset 0 0 30px rgba(0,0,0,.7)}.door:before{content:"";position:absolute;inset:12px;border:1px solid rgba(242,240,236,.1)}.door:after{content:"";position:absolute;right:13px;top:52%;width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.cover-content{position:relative;z-index:2;width:min(100%,780px);margin:auto;text-align:center;padding:30px 0 28vh}.cover-content h1{margin:17px 0 10px;font-size:clamp(2.3rem,8vw,6.3rem);line-height:.98;letter-spacing:-.075em}.cover-content h1 em{color:var(--green);font-style:normal}.cover-sub{color:#c4c8c0}.enter-btn{margin-top:24px;min-width:190px;letter-spacing:.12em;box-shadow:0 0 25px rgba(69,184,116,.13)}.cover-foot{position:absolute;z-index:2;bottom:28px;left:clamp(18px,5vw,64px);right:clamp(18px,5vw,64px);display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+    /* PAGE 02 — access credentials */
+    .dossier{display:grid;grid-template-columns:220px 1fr;gap:clamp(22px,5vw,54px);padding:clamp(20px,4vw,42px);border:1px solid rgba(69,184,116,.36);background:linear-gradient(135deg,rgba(36,40,34,.97),rgba(25,27,24,.97));box-shadow:0 25px 70px #0005}.photo-slot{position:relative;display:grid;place-items:center;min-height:245px;overflow:hidden;border:1px dashed rgba(69,184,116,.45);background:linear-gradient(145deg,#22271f,#151714);color:var(--muted);text-align:center}.photo-slot img,.character-image img,.friend-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo-slot img:not([src]),.character-image img:not([src]){display:none}.slot-label{font:11px var(--mono);letter-spacing:.08em}.stamp{position:absolute;right:14px;top:14px;padding:5px 8px;border:1px solid var(--purple);color:var(--purple);font:10px var(--mono);transform:rotate(8deg)}.dossier-data{min-width:0}.classified{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--purple);font:11px var(--mono);letter-spacing:.12em}.identity{margin:22px 0 20px;font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:-.06em}.data-list{display:grid;gap:10px}.data-row{display:grid;grid-template-columns:135px minmax(0,1fr);align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.data-row dt{color:var(--muted);font:11px var(--mono);letter-spacing:.07em}.data-row dd{margin:0;overflow-wrap:anywhere}.data-row a{color:var(--green)}.warning{margin-top:22px;padding:17px;border:1px solid rgba(212,154,226,.36);background:rgba(212,154,226,.045)}.warning-title{margin:0 0 4px;color:var(--purple);font:12px var(--mono);letter-spacing:.1em}.warning p{margin:0;color:#d0cbd1;font-size:.93rem}.warning-actions{display:flex;align-items:center;gap:12px;margin-top:12px}.warning-actions .btn{min-width:118px}
+    /* PAGE 03 — envelope and profile */
+    #page3{align-items:center}.envelope-stage{display:grid;place-items:center;min-height:180px;margin:12px 0 22px}.envelope{position:relative;width:min(350px,82vw);height:190px;border:1px solid rgba(69,184,116,.46);background:#252a23;cursor:pointer;box-shadow:0 16px 50px #0007;transition:transform .65s ease,opacity .55s ease}.envelope:hover{transform:translateY(-4px)}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#353b32 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,#30372e 50%,transparent 50.8%);opacity:.8}.envelope-flap{position:absolute;top:-1px;left:-1px;width:calc(100% + 2px);height:56%;background:#30372e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:2;border-top:1px solid rgba(69,184,116,.5)}.envelope-seal{position:absolute;z-index:3;top:43%;left:50%;transform:translate(-50%,-50%);width:47px;height:47px;display:grid;place-items:center;border:1px solid var(--purple);border-radius:50%;background:#20231f;color:var(--purple);font:11px var(--mono)}.envelope-text{position:absolute;inset:auto 10px 27px;text-align:center;color:#e5e5dd;font:12px var(--mono);letter-spacing:.13em}.envelope.open{opacity:.3;transform:translateY(15px) scale(.92)}.envelope.open .envelope-flap{transform:rotateX(180deg)}.envelope-hint{margin:0;color:var(--muted);text-align:center;font-size:.87rem}.main-profile{display:grid;grid-template-columns:minmax(210px,.8fr) 1.2fr;gap:22px;margin-top:24px;animation:appear .7s ease both}.main-art{position:relative;min-height:390px;overflow:hidden;border:1px solid rgba(69,184,116,.38);background:radial-gradient(ellipse at 50% 35%,rgba(69,184,116,.18),transparent 65%),#1c201b}.main-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.speech{position:absolute;z-index:2;top:14px;left:14px;max-width:210px;padding:9px 13px;border:1px solid rgba(212,154,226,.45);border-radius:14px 14px 14px 3px;background:rgba(20,21,19,.9);color:var(--purple);font-size:.92rem}.main-art .slot-label{position:absolute;inset:auto 10px 18px;text-align:center;color:var(--muted)}.profile-sheet{padding:clamp(18px,3vw,30px);border:1px solid var(--line);background:var(--panel)}.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.sheet-head h3{margin:0;font:clamp(1rem,3vw,1.5rem) var(--mono);letter-spacing:.04em}.sheet-head small{color:var(--green);font:10px var(--mono)}.profile-sheet h4{margin:18px 0 8px;font-size:1.3rem}.profile-sheet p{color:#c5c8c0}.traits{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.trait{padding:4px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.8rem}.sheet-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fact{padding:10px;border-left:2px solid var(--green);background:#151714}.fact span{display:block;color:var(--muted);font:10px var(--mono)}.fact strong{font-size:.9rem}.page3-next{margin-top:18px}
+    /* PAGE 04 — six character archive cards */
+    .character-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.character-card{overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:.2s}.character-card:hover{border-color:rgba(69,184,116,.55);transform:translateY(-3px)}.character-image{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(145deg,#292d27,#171916);color:var(--muted)}.character-image .slot-label{text-align:center}.card-info{padding:14px}.card-info h3{margin:0 0 3px;font-size:1rem}.card-info p{margin:0 0 12px;color:var(--muted);font:10px var(--mono)}.card-info .btn{width:100%}.archive-note{margin:0 0 20px;color:var(--muted)}
+    /* PAGE 05 — friends */
+    .friends-list{display:grid;gap:10px}.friend-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:15px;padding:12px;border:1px solid var(--line);background:var(--panel);transition:.18s}.friend-row:hover{border-color:rgba(69,184,116,.5)}.friend-photo{position:relative;display:grid;place-items:center;width:72px;height:72px;overflow:hidden;border:1px dashed rgba(69,184,116,.38);border-radius:50%;background:#242720;color:var(--muted);font-size:10px;text-align:center}.friend-name{margin:0;font-weight:700}.friend-desc{margin:3px 0 0;color:var(--muted);font-size:.86rem}.friend-link{color:var(--green);font:11px var(--mono);text-decoration:none}.friend-link:hover{text-decoration:underline}.end-card{margin-top:20px;padding:20px;border:1px solid rgba(212,154,226,.3);color:#d8d1da;background:rgba(212,154,226,.04)}.end-card strong{color:var(--purple)}
+    /* modal */
+    .modal-backdrop{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:20px;background:rgba(3,4,3,.78);backdrop-filter:blur(8px)}.modal{width:min(100%,540px);padding:22px;border:1px solid rgba(69,184,116,.48);background:#1d201b;box-shadow:0 24px 80px #0009}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-top h2{margin:0;color:var(--green);font:13px var(--mono);letter-spacing:.12em}.close{border:0;background:transparent;color:var(--muted);font-size:1.5rem;cursor:pointer}.modal textarea{width:100%;min-height:180px;margin:17px 0 12px;padding:13px;border:1px solid var(--line);border-radius:4px;resize:vertical;background:#121411;color:var(--text);font:13px/1.6 var(--mono)}.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.copy-status{min-height:1.4em;color:var(--green);font-size:.82rem}.toast{position:fixed;z-index:40;left:50%;bottom:22px;transform:translate(-50%,20px);padding:10px 15px;border:1px solid var(--green);background:#1d201b;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:720px){.dossier{grid-template-columns:1fr}.photo-slot{min-height:220px}.main-profile{grid-template-columns:1fr}.main-art{min-height:340px}.character-grid{grid-template-columns:repeat(2,1fr)}.cover-content{padding-bottom:35vh}.data-row{grid-template-columns:110px 1fr}}
+    @media(max-width:430px){.topbar{font-size:9px}.page{padding-inline:14px}.character-grid{gap:9px}.card-info{padding:10px}.card-info h3{font-size:.9rem}.friend-row{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.friend-photo{width:56px;height:56px}.friend-link{font-size:9px}.warning-actions{align-items:flex-start;flex-direction:column}.sheet-facts{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="noise" id="noise" aria-hidden="true"></div>
+  <div class="app">
+    <header class="topbar"><span class="brand">DARK LAB // ARCHIVE SYSTEM</span><span class="live"><i></i> SYSTEM ONLINE</span></header>
+
+    <section class="page active" id="page1" aria-label="Cover">
+      <div class="stars"></div><div class="lab-scene" aria-hidden="true"><div class="lab-building"><div class="lab-sign">CORTISOL RESEARCH FACILITY · 010</div><div class="door"></div></div></div>
+      <div class="cover-content"><p class="kicker">RESTRICTED ACCESS // SUBJECT ARCHIVE</p><h1>WELCOME TO<br><em>THE DARK LAB.</em></h1><p class="cover-sub">문 너머의 기록은 허가된 방문자에게만 공개됩니다.</p><button class="btn primary enter-btn" data-go="2">ENTER THE FACILITY <span aria-hidden="true">↗</span></button></div>
+      <div class="cover-foot"><span>ACCESS LEVEL: VISITOR</span><span>SUBJECT NO. 010</span><span>EST. UNKNOWN</span></div>
+    </section>
+
+    <section class="page" id="page2" aria-label="Confidential social profile">
+      <div class="wrap"><p class="kicker">01 / VISITOR CREDENTIALS</p><h1 class="section-title">기밀 프로필 <span>— CONFIDENTIAL</span></h1>
+        <article class="dossier">
+          <div class="photo-slot"><span class="slot-label">PROFILE IMAGE<br>DROP YOUR PHOTO HERE</span><img src="images/social-profile.jpg" alt="코르티솔 프로필 사진" onerror="this.style.display='none'"><span class="stamp">CLASSIFIED</span></div>
+          <div class="dossier-data"><div class="classified"><span>PERSONAL FILE // 010</span><span>TOP SECRET</span></div><h2 class="identity">코르티솔</h2>
+            <dl class="data-list"><div class="data-row"><dt>CODENAME</dt><dd>코르티솔 / Cortisol</dd></div><div class="data-row"><dt>TWITTER / X</dt><dd><a href="https://x.com/your-id" target="_blank" rel="noopener noreferrer">@your-id ↗</a></dd></div><div class="data-row"><dt>KAKAO OPEN CHAT</dt><dd><a href="https://open.kakao.com/o/your-link" target="_blank" rel="noopener noreferrer">ENTER OPEN CHAT ↗</a></dd></div></dl>
+            <div class="warning"><p class="warning-title">⚠ SECURITY NOTICE // 접근 경고</p><p>허가되지 않은 열람은 기록됩니다. Are you sure you want to enter?</p><div class="warning-actions"><span class="muted mono" style="font-size:10px">CONFIRMATION REQUIRED</span><button class="btn purple" data-go="3">IGNORE &amp; CONTINUE ↗</button></div></div>
+          </div>
+        </article><div class="next-row"><span class="page-no">PAGE 02 / 05</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="page3" aria-label="Main character profile">
+      <div class="wrap"><p class="kicker">02 / SEALED PERSONNEL FILE</p><h1 class="section-title">봉인된 기록 <span>— OPEN THE FILE</span></h1>
+        <div class="envelope-stage"><button class="envelope" id="envelope" aria-label="봉투를 열어 기밀 프로필 보기"><span class="envelope-flap"></span><span class="envelope-seal">010</span><span class="envelope-text">SUBJECT NO. 010<br>PERSONNEL FILE</span></button></div>
+        <p class="envelope-hint" id="envelopeHint">봉투를 클릭하면 기밀 기록이 공개됩니다. / CLICK TO DECLASSIFY</p>
+        <div class="main-profile hidden" id="mainProfile">
+          <div class="main-art"><img src="images/main-character.jpg" alt="코르티솔 오너캐" onerror="this.style.display='none'"><span class="slot-label">MAIN CHARACTER IMAGE<br>images/main-character.jpg</span><span class="speech">“그치만 귀찮은뎅”</span></div>
+          <article class="profile-sheet"><div class="sheet-head"><h3>SUBJECT NO. 010</h3><small>PERSONNEL RECORD / DECLASSIFIED</small></div><h4>코르티솔</h4><p>나른하고 어눌한 실험체 기록자. 느린 반응 속도와 시크한 표정 뒤에 은근히 귀여운 면을 숨기고 있습니다.</p><div class="traits"><span class="trait">ISTP</span><span class="trait">느긋한 반응</span><span class="trait">밀리터리 카키</span><span class="trait">에메랄드 포인트</span></div><div class="sheet-facts"><div class="fact"><span>AGE</span><strong>23세</strong></div><div class="fact"><span>HEIGHT</span><strong>150cm</strong></div><div class="fact"><span>AVERAGE TEMP</span><strong>37.5°C</strong></div><div class="fact"><span>CAUTION</span><strong>스킨십 주의</strong></div></div><div class="next-row"><button class="btn small purple prompt-btn" data-prompt="main">PROMPT ↗</button></div></article>
+        </div>
+        <div class="next-row page3-next"><span class="page-no" style="margin:auto 0 auto auto">PAGE 03 / 05</span><button class="btn primary" id="toPage4">NEXT FILE ↗</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page4" aria-label="Other character archive">
+      <div class="wrap"><p class="kicker">03 / ADDITIONAL SUBJECTS</p><h1 class="section-title">개체 기록 보관소 <span>— ARCHIVE</span></h1><p class="archive-note">사진과 프롬프트를 채워 넣을 수 있는 여섯 개의 기록 슬롯입니다.</p>
+        <div class="character-grid" id="characterGrid"></div>
+        <div class="next-row"><span class="page-no" style="margin:auto 0 auto auto">PAGE 04 / 05</span><button class="btn primary" data-go="5">NEXT: CONTACTS ↗</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page5" aria-label="Friends links">
+      <div class="wrap"><p class="kicker">04 / ALLIED CONTACTS</p><h1 class="section-title">연결된 사람들 <span>— FRIENDS &amp; LINKS</span></h1><p class="archive-note">프로필 사진과 SNS 또는 러버미 링크를 추가해 주세요.</p>
+        <div class="friends-list" id="friendsList"></div>
+        <div class="end-card"><strong>END OF FILE // 기록 종료</strong><br><span class="muted">방문해 주셔서 감사합니다. 다음 접속까지 안전하게 보관됩니다.</span></div>
+        <div class="next-row"><span class="page-no" style="margin:auto 0 auto auto">PAGE 05 / 05</span><button class="btn" data-go="1">↺ RETURN TO ENTRANCE</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-top"><h2 id="modalTitle">IMAGE GENERATION PROMPT</h2><button class="close" id="closeModal" aria-label="닫기">×</button></div><p class="muted" style="margin:12px 0 0;font-size:.88rem">필요에 맞게 수정한 뒤 복사할 수 있어요. / EDIT &amp; COPY</p><textarea id="promptText" spellcheck="false"></textarea><div class="modal-footer"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button class="btn primary" id="copyPrompt">COPY PROMPT</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">프롬프트를 복사했습니다.</div>
+
+  <script>
+    // 이미지와 링크는 아래 목록 및 HTML의 images/ 경로를 본인 파일로 바꿔 주세요.
+    const characterSlots = [
+      {name:"SUBJECT 02", file:"character-02.jpg", prompt:"[여기에 캐릭터 2의 이미지 프롬프트를 입력하세요]"},
+      {name:"SUBJECT 03", file:"character-03.jpg", prompt:"[여기에 캐릭터 3의 이미지 프롬프트를 입력하세요]"},
+      {name:"SUBJECT 04", file:"character-04.jpg", prompt:"[여기에 캐릭터 4의 이미지 프롬프트를 입력하세요]"},
+      {name:"SUBJECT 05", file:"character-05.jpg", prompt:"[여기에 캐릭터 5의 이미지 프롬프트를 입력하세요]"},
+      {name:"SUBJECT 06", file:"character-06.jpg", prompt:"[여기에 캐릭터 6의 이미지 프롬프트를 입력하세요]"},
+      {name:"SUBJECT 07", file:"character-07.jpg", prompt:"[여기에 캐릭터 7의 이미지 프롬프트를 입력하세요]"}
+    ];
+    const friends = [
+      {name:"CONTACT 01", desc:"지인 소개 / SNS 계정", label:"OPEN LINK ↗", url:"https://example.com", file:"friend-01.jpg"},
+      {name:"CONTACT 02", desc:"지인 소개 / 러버미", label:"LOVERME ↗", url:"https://example.com", file:"friend-02.jpg"},
+      {name:"CONTACT 03", desc:"지인 소개 / SNS 계정", label:"OPEN LINK ↗", url:"https://example.com", file:"friend-03.jpg"},
+      {name:"CONTACT 04", desc:"지인 소개 / 러버미", label:"LOVERME ↗", url:"https://example.com", file:"friend-04.jpg"}
+    ];
+    const grid=document.getElementById('characterGrid');
+    characterSlots.forEach((item,index)=>{
+      const card=document.createElement('article');card.className='character-card';
+      card.innerHTML=`<div class="character-image"><span class="slot-label">IMAGE SLOT ${String(index+1).padStart(2,'0')}<br>${item.file}</span><img src="images/${item.file}" alt="${item.name}" onerror="this.style.display='none'"></div><div class="card-info"><h3>${item.name}</h3><p>CLASSIFIED CHARACTER FILE</p><button class="btn small prompt-btn" data-prompt="slot-${index}">PROMPT ↗</button></div>`;
+      grid.appendChild(card);
+    });
+    const friendsList=document.getElementById('friendsList');
+    friends.forEach((friend,index)=>{
+      const row=document.createElement('article');row.className='friend-row';
+      row.innerHTML=`<div class="friend-photo"><span>PHOTO<br>${index+1}</span><img src="images/${friend.file}" alt="${friend.name} 프로필 사진" onerror="this.style.display='none'"></div><div><p class="friend-name">${friend.name}</p><p class="friend-desc">${friend.desc}</p></div><a class="friend-link" href="${friend.url}" target="_blank" rel="noopener noreferrer">${friend.label}</a>`;
+      friendsList.appendChild(row);
+    });
+    const prompts={main:"anime character illustration, full body, young woman, short black hair with white streak, emerald green eyes, lavender ribbon hair clips, khaki military-inspired sleeveless top, dark brown jacket tied around waist, calm sleepy expression, dark laboratory archive aesthetic, emerald green and muted lavender accents, clean character reference sheet"};
+    characterSlots.forEach((item,index)=>prompts[`slot-${index}`]=item.prompt);
+    let openedEnvelope=false;
+    function navigate(number){
+      document.getElementById('noise').classList.remove('active');void document.getElementById('noise').offsetWidth;document.getElementById('noise').classList.add('active');
+      setTimeout(()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(`page${number}`).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});},180);
+    }
+    document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>navigate(Number(button.dataset.go))));
+    document.getElementById('envelope').addEventListener('click',()=>{
+      if(openedEnvelope)return;openedEnvelope=true;document.getElementById('envelope').classList.add('open');
+      document.getElementById('envelopeHint').textContent='ACCESS GRANTED // 기밀 기록을 열람할 수 있습니다.';
+      setTimeout(()=>{document.getElementById('mainProfile').classList.remove('hidden');document.getElementById('mainProfile').scrollIntoView({behavior:'smooth',block:'center'});},450);
+    });
+    document.getElementById('toPage4').addEventListener('click',()=>{document.getElementById('envelope').classList.remove('open');openedEnvelope=false;navigate(4)});
+    const modal=document.getElementById('promptModal'),promptText=document.getElementById('promptText');
+    document.addEventListener('click',event=>{const btn=event.target.closest('.prompt-btn');if(!btn)return;promptText.value=prompts[btn.dataset.prompt]||'';document.getElementById('copyStatus').textContent='';modal.classList.remove('hidden');promptText.focus()});
+    function closeModal(){modal.classList.add('hidden')}
+    document.getElementById('closeModal').addEventListener('click',closeModal);modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
+    document.getElementById('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(promptText.value)}catch(error){promptText.select();document.execCommand('copy')}document.getElementById('copyStatus').textContent='COPIED ✓';const toast=document.getElementById('toast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)});
+  </script>
+</body>
+</html>
