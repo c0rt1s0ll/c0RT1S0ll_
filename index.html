@@ -42,8 +42,7 @@
     html=html.replace(/\{name:"SUBJECT 03",file:"character-03\.jpg",appearance:"\[캐릭터 3 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 3 의상 프롬프트를 입력하세요\]"\}/,
       `{name:"미나리",file:"character-03.jpg",appearance:${JSON.stringify(subject03Appearance)},outfit:${JSON.stringify(subject03Outfit)}}`);
     html=html.replace('{name:"CONTACT 01",desc:"SNS account",label:"OPEN LINK ↗",url:"https://example.com",file:"friend-01.jpg"}',
-      '{name:"유한",desc:"@defined__be",label:"",url:"https://defined.luv3r.me/",file:"friend-01.jpg"}');
-    // Move the entire Yuhan contact card into slot two, shifting the former second card to slot one.
+      '{name:"아히",desc:"@AHEE02_",label:"",url:"https://sinahee.github.io/AHI/",file:"friend-01.jpg"}');
     html=html.replace("const friendsList=document.getElementById('friendsList');","friends.unshift(friends.splice(1,1)[0]);const friendsList=document.getElementById('friendsList');");
     html=html.replace(/<textarea id="appearancePrompt"[^>]*><\/textarea>/,'<div id="appearancePrompt" class="prompt-text"></div>');
     html=html.replace(/<textarea id="outfitPrompt"[^>]*><\/textarea>/,'<div id="outfitPrompt" class="prompt-text"></div>');
