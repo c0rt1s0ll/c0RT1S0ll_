@@ -19,12 +19,15 @@
     let html=await response.text();
     html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
     html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
-    html=html.replace('미성년자','under 20');
-    html=html.replace(/(<div class="data-row"><dt>KAKAO OPEN CHAT<\/dt><dd><a href="[^"]*"[^>]*>[^<]*<\/a><\/dd><\/div>)/,'$1<div class="data-row"><dt>DISCORD</dt><dd><a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">ADD DISCORD LINK ↗</a></dd></div>');
+    html=html.replace('미성년자','20 ↓').replace('under 20','20 ↓');
+    html=html.replace(/KAKAO OPEN CHAT/g,'KAKAO');
+    html=html.replace(/(<div class="data-row"><dt>KAKAO<\/dt><dd><a href="[^"]*"[^>]*>[^<]*<\/a><\/dd><\/div>)/,'$1<div class="data-row"><dt>DISCORD</dt><dd><a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">ADD DISCORD LINK ↗</a></dd></div>');
     html=html.replace('<span class="slot-label">MAIN CHARACTER IMAGE<br>images/main-character.jpg</span>','');
     html=html.replace('<span class="envelope-text">SUBJECT NO. 010<br>PERSONNEL FILE</span>','');
     html=html.replaceAll('src="images/',`src="${imageBase}`);
-    html=html.replace('</head>','<style>.envelope-seal{width:62px!important;height:62px!important;font-size:14px!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1;border-radius:0!important}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
+    html=html.replace('</head>','<style>.envelope-seal{width:62px!important;height:62px!important;font-size:14px!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1;border-radius:0!important}.data-row dt{align-self:center!important;display:flex;align-items:center;min-height:100%}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
+    const pageTweaks=`<script>(()=>{document.querySelectorAll('.data-row dt').forEach(el=>{el.style.alignSelf='center';el.style.display='flex';el.style.alignItems='center'});const secret=[...document.querySelectorAll('body *')].find(el=>el.children.length===0&&el.textContent.trim()==='TOP SECRET');if(!secret)return;const candidates=[...document.querySelectorAll('[class*="music"],button[aria-label*="music" i],button[title*="music" i]')].filter(el=>!el.matches('.music-label,.music-hint,.music-group,.song-list,.song-link'));let control=candidates.find(el=>/music-(toggle|button|trigger|card|box|control)/i.test(String(el.className)))||candidates.find(el=>el.querySelector('button,[role="button"]'))||candidates[0];if(!control){control=[...document.querySelectorAll('button,[role="button"],a')].find(el=>/[♪♫♬🎵]/.test(el.textContent))}if(!control)return;const host=document.createElement('div');host.className='music-under-secret';host.style.cssText='display:flex;justify-content:flex-end;align-items:flex-start;grid-column:1/-1;flex-basis:100%;width:100%;margin:12px 0 0';secret.insertAdjacentElement('afterend',host);host.appendChild(control)})();<\/script>`;
+    html=html.replace('</body>',pageTweaks+'</body>');
     document.open();
     document.write(html);
     document.close();
