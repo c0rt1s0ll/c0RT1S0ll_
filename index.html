@@ -22,6 +22,9 @@
     html=html.replace(/미성년자|under 20/g,'20 ↓');
     html=html.replace(/KAKAO OPEN CHAT/g,'KAKAO');
     html=html.replace(/(<div class="data-row"><dt>KAKAO<\/dt><dd><a href="[^"]*"[^>]*>[^<]*<\/a><\/dd><\/div>)/,'$1<div class="data-row"><dt>DISCORD</dt><dd><a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">ADD DISCORD LINK ↗</a></dd></div>');
+    html=html.replace('https://x.com/your-id','https://x.com/c0rt1s0ll?s=11');
+    html=html.replace('https://open.kakao.com/o/your-link','https://open.kakao.com/me/c0rt1s0ll');
+    html=html.replace('https://discord.gg/your-invite','https://www.discord.com/users/1572646077356576900');
     html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
     html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
     html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
