@@ -19,30 +19,15 @@
     let html=await response.text();
     html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
     html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
+    html=html.replace(/미성년자|under 20/g,'20 ↓');
+    html=html.replace(/KAKAO OPEN CHAT/g,'KAKAO');
+    html=html.replace(/(<div class="data-row"><dt>KAKAO<\/dt><dd><a href="[^"]*"[^>]*>[^<]*<\/a><\/dd><\/div>)/,'$1<div class="data-row"><dt>DISCORD</dt><dd><a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">ADD DISCORD LINK ↗</a></dd></div>');
+    html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
+    html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
+    html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
+    html=html.replace(/<p class="archive-note">Friends[’'] profile photos and links\.<\/p>/i,'');
     html=html.replaceAll('src="images/',`src="${imageBase}`);
-    const additions=`<style>
-      .envelope{position:relative!important}
-      .envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}
-      #page2 .data-row dt{align-self:center!important;display:flex!important;align-items:center!important}
-      #page5 .friend-row>:first-child,#page5 .friend-photo,#page5 .friend-row img{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}
-      @media(max-width:430px){#page5 .friend-row>:first-child,#page5 .friend-photo,#page5 .friend-row img{width:56px!important;height:56px!important}}
-    </style>
-    <script>(()=>{function clean(){
-      const p2=document.querySelector('#page2');
-      if(p2){
-        p2.querySelectorAll('.data-row dt').forEach(label=>{if(/KAKAO OPEN CHAT/i.test(label.textContent))label.textContent='KAKAO';label.style.alignSelf='center';label.style.display='flex';label.style.alignItems='center'});
-        const kakao=[...p2.querySelectorAll('.data-row')].find(row=>/KAKAO/i.test(row.querySelector('dt')?.textContent||''));
-        if(kakao&&!p2.querySelector('[data-discord-row]')){const row=kakao.cloneNode(true),label=row.querySelector('dt'),link=row.querySelector('a');row.dataset.discordRow='true';if(label)label.textContent='DISCORD';if(link){link.href='https://discord.gg/your-invite';link.textContent='ADD DISCORD LINK ↗';link.target='_blank';link.rel='noopener noreferrer'}kakao.insertAdjacentElement('afterend',row)}
-        p2.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&/^(under\\s*20|미성년자)$/i.test(el.textContent.trim()))el.textContent='20 ↓'});
-      }
-      const p3=document.querySelector('#page3');
-      if(p3)p3.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&(/MAIN\\s*CHARACTER\\s*IMAGE|images\\/main-character\\.jpg/i.test(el.textContent)||/SUBJECT\\s*(NO\\.?\\s*)?010[\\s\\S]*PERSONNEL\\s*FILE/i.test(el.textContent)))el.remove()});
-      const p4=document.querySelector('#page4');
-      if(p4)p4.querySelectorAll('p,.section-title span,h2').forEach(el=>{if(/six\\s+character\\s+image\\s+and\\s+prompt\\s+slots\\.?/i.test(el.textContent.trim()))el.remove()});
-      const p5=document.querySelector('#page5');
-      if(p5)p5.querySelectorAll('p,.section-title span,h2').forEach(el=>{if(/friends[’']?\\s+profile\\s+photos?\\s+and\\s+links\\.?/i.test(el.textContent.trim()))el.remove()});
-    }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean()})();<\\/script>`;
-    html=html.replace('</head>',additions+'</head>');
+    html=html.replace('</head>','<style>.envelope{position:relative!important}.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.data-row dt{align-self:center!important;display:flex!important;align-items:center!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
     document.open();
     document.write(html);
     document.close();
