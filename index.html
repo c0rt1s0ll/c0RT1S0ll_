@@ -3,20 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROJECT: HORMAO</title>
-<style>body{margin:0;background:#10110f;color:#f2f0ec;font:16px system-ui,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;color:#45b874}</style>
+<meta name="theme-color" content="#10110f">
+<title>PROJECT: HORMAO — TOP SECRET</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#10110f;color:#f2f0ec;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}.loading{min-height:100vh;display:grid;place-items:center;color:#45b874;text-align:center;padding:24px}
+</style>
 </head>
 <body>
 <p class="loading" id="loading">PROJECT: HORMAO // LOADING FILE…</p>
 <script>
 (async()=>{
   const source='https://raw.githubusercontent.com/c0rt1s0ll/c0rt1s0l.github.io/71e478caf1e8bfdd695f6ce36ee5afe45dedb8b1/index.html';
+  const imageBase='https://raw.githubusercontent.com/c0rt1s0ll/c0rt1s0l.github.io/main/images/';
   try{
     const response=await fetch(source);
     if(!response.ok) throw new Error('Unable to load the archive');
     let html=await response.text();
     html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
     html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
+    html=html.replaceAll('src="images/',`src="${imageBase}`);
     document.open();
     document.write(html);
     document.close();
