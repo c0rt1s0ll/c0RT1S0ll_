@@ -17,6 +17,8 @@
     const response=await fetch(source);
     if(!response.ok) throw new Error('Unable to load the archive');
     let html=await response.text();
+    html=html.replace('{name:"CONTACT 01",desc:"SNS account",label:"OPEN LINK ↗",url:"https://example.com",file:"friend-01.jpg"}',
+      '{name:"유한",desc:"@defined__be",label:"",url:"https://defined.luv3r.me/",file:"friend-01.jpg"}');
     html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
     html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
     html=html.replaceAll('src="images/',`src="${imageBase}`);
@@ -45,19 +47,17 @@
     const subject03Outfit='black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers';
     html=html.replace(/\{name:"SUBJECT 03",file:"character-03\.jpg",appearance:"\[캐릭터 3 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 3 의상 프롬프트를 입력하세요\]"\}/,
       `{name:"미나리",file:"character-03.jpg",appearance:${JSON.stringify(subject03Appearance)},outfit:${JSON.stringify(subject03Outfit)}}`);
-
-    // Render prompt content as plain text, not editable fields; keep copy buttons working.
     html=html.replace(/<textarea id="appearancePrompt"[^>]*><\/textarea>/,'<div id="appearancePrompt" class="prompt-text"></div>');
     html=html.replace(/<textarea id="outfitPrompt"[^>]*><\/textarea>/,'<div id="outfitPrompt" class="prompt-text"></div>');
     html=html.replaceAll('appearancePrompt.value','appearancePrompt.textContent');
     html=html.replaceAll('outfitPrompt.value','outfitPrompt.textContent');
     html=html.replaceAll('field.value','field.textContent');
-
     html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
     html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
     html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
     html=html.replace(/<p class="archive-note">Friends[’'] profile photos and links\.<\/p>/i,'');
-    html=html.replace('</head>','<style>.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.data-row dt{align-self:center!important;display:flex!important;align-items:center!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}.prompt-text{width:100%;min-height:112px;margin:0;padding:13px;border:1px solid var(--line);background:#121411;color:var(--text);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
+    html=html.replace('</head>','<style>.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.data-row dt{align-self:center!important;display:flex!important;align-items:center!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}.prompt-text{width:100%;min-height:112px;margin:0;padding:13px;border:1px solid var(--line);background:#121411;color:var(--text);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#friendsList .friend-row:first-child{grid-template-columns:72px minmax(0,1fr);cursor:pointer}#friendsList .friend-row:first-child .friend-link{display:none!important}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
+    html=html.replace('</body>','<script>(()=>{const row=document.querySelector("#friendsList .friend-row:first-child");const link=row&&row.querySelector(".friend-link");if(!row||!link)return;row.setAttribute("role","link");row.setAttribute("tabindex","0");const go=()=>{window.location.href=link.href};row.addEventListener("click",event=>{if(!event.target.closest("a"))go()});row.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go()}})})();</script></body>');
     document.open(); document.write(html); document.close();
   }catch(error){document.getElementById('loading').textContent='ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH.';}
 })();
