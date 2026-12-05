@@ -41,6 +41,10 @@
     const subject02Outfit='a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top';
     html=html.replace(/\{name:"SUBJECT 02",file:"character-02\.jpg",appearance:"\[캐릭터 2 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 2 의상 프롬프트를 입력하세요\]"\}/,
       `{name:"리보니",file:"character-02.jpg",appearance:${JSON.stringify(subject02Appearance)},outfit:${JSON.stringify(subject02Outfit)}}`);
+    const subject03Appearance='1girl, solo, white hair, long hair, (white cat ears:1.5), ( two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality,';
+    const subject03Outfit='black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers';
+    html=html.replace(/\{name:"SUBJECT 03",file:"character-03\.jpg",appearance:"\[캐릭터 3 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 3 의상 프롬프트를 입력하세요\]"\}/,
+      `{name:"미나리",file:"character-03.jpg",appearance:${JSON.stringify(subject03Appearance)},outfit:${JSON.stringify(subject03Outfit)}}`);
     html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
     html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
     html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
