@@ -5,23 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10110f">
 <title>PROJECT: HORMAO — TOP SECRET</title>
-<style>
-html,body{margin:0;width:100%;min-height:100%;background:#10110f;color:#f2f0ec;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.loading{min-height:100vh;display:grid;place-items:center;margin:0;color:#45b874;text-align:center;padding:24px;box-sizing:border-box}
-.wrap{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-.card{width:min(760px,100%);padding:32px;border:1px solid #45b87455;background:#1b1d19;box-sizing:border-box}
-.kicker{color:#45b874;font:12px/1.5 Consolas,monospace;letter-spacing:.12em}.card h1{margin:12px 0;font-size:clamp(28px,7vw,56px)}.card p{color:#a5aaa1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;padding:10px 18px;border:1px solid #45b874;border-radius:8px;background:#45b874;color:#101510;font-weight:700;text-decoration:none}
-</style>
+<style>body{margin:0;background:#10110f;color:#f2f0ec;font:16px system-ui,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;color:#45b874;text-align:center;padding:24px}</style>
 </head>
 <body>
-<div class="wrap">
-  <main class="card">
-    <div class="kicker">PROJECT: HORMAO // ARCHIVE</div>
-    <h1>TOP SECRET</h1>
-    <p>현재 임시 복구 화면입니다.</p>
-    <a class="btn" href="https://github.com/c0rt1s0ll/c0RT1S0ll_/">GitHub 저장소 보기</a>
-  </main>
-</div>
+<p class="loading" id="loading">PROJECT: HORMAO // LOADING FILE…</p>
+<script>
+(async()=>{
+  const source='https://raw.githubusercontent.com/c0rt1s0ll/c0rt1s0l.github.io/71e478caf1e8bfdd695f6ce36ee5afe45dedb8b1/index.html';
+  const imageBase='https://raw.githubusercontent.com/c0rt1s0ll/c0rt1s0l.github.io/main/images/';
+  try{
+    const response=await fetch(source,{cache:'no-store'});
+    if(!response.ok) throw new Error('Unable to load archive');
+    let html=await response.text();
+
+    html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
+    html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
+    html=html.replaceAll('src="images/',`src="${imageBase}`);
+
+    html=html.replace('https://x.com/your-id','https://x.com/c0rt1s0ll?s=11');
+    html=html.replace('@your-id','@c0rt1s0ll');
+    html=html.replace('https://open.kakao.com/o/your-link','https://open.kakao.com/me/c0rt1s0ll');
+    html=html.replace('ENTER OPEN CHAT','c0rt1s0ll');
+
+    html=html.replace(/<div class="data-row"><dt>KAKAO(?: OPEN CHAT)?<\/dt><dd><a[^>]*>[^<]*<\/a><\/dd><\/div>/,
+      '<div class="data-row"><dt>KAKAO</dt><dd><a href="https://open.kakao.com/me/c0rt1s0ll" target="_blank" rel="noopener noreferrer">c0rt1s0ll ↗</a></dd></div>'
+      + '<div class="data-row"><dt>DISCORD</dt><dd><a href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">c0rt1s0ll ↗</a></dd></div>');
+
+    html=html.replace(/const mainPrompt=\{appearance:"[^"]*",outfit:"[^"]*"\};/,
+      'const mainPrompt={appearance:"1girl, solo, mature female, slender, (minimalist black \'010\' number tattoo inked on left shoulder:1.3), (exposed left shoulder:1.2), fair white skin, half-lidded deep green eyes, a tired expressionless face, (multicolored hair, two-tone hair:1.3), (short black bob with a thick white streak in the center front bangs:1.5), (white money-piece highlights on center bangs:1.4), (half-up short black ponytail on the crown:1.3), spiky layered anime hair texture, masterpiece, high quality",outfit:"sleeveless light olive turtleneck crop top, brown jacket tied around waist, light browny olive shorts, adhesive bandage on left knee, white leg warmers, brown sneakers"};');
+
+    const subject02Appearance='1girl, solo, mature female, pale skin, (soft white bob hair with messy front bangs:1.2), (bright light-blue eyes:1.2), (charming eye shape:1.2), (small \'X\'-shaped black hairpins on the left side:1.3), (giant red ribbon tied behind the head:1.5), masterpiece, high quality,';
+    const subject02Outfit='a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top';
+    html=html.replace(/\{name:"SUBJECT 02",file:"character-02\.jpg",appearance:"\[캐릭터 2 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 2 의상 프롬프트를 입력하세요\]"\}/,
+      `{name:"리보니",file:"character-02.jpg",appearance:${JSON.stringify(subject02Appearance)},outfit:${JSON.stringify(subject02Outfit)}}`);
+
+    const subject03Appearance='1girl, solo, white hair, long hair, (white cat ears:1.5), ( two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality,';
+    const subject03Outfit='black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers';
+    html=html.replace(/\{name:"SUBJECT 03",file:"character-03\.jpg",appearance:"\[캐릭터 3 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 3 의상 프롬프트를 입력하세요\]"\}/,
+      `{name:"미나리",file:"character-03.jpg",appearance:${JSON.stringify(subject03Appearance)},outfit:${JSON.stringify(subject03Outfit)}}`);
+
+    const subject06Appearance='1girl, solo, mature female, slender, (ghost girl, nekomata:1.3), floating pale-blue ghostly wisps and glowing spirit orbs around, fair white skin, sleepy half-lidded red eyes, (single tiny cute fang peeking from mouth:1.3), light lavender-white hair, (high messy bun:1.3), (long side bangs framing face:1.2), (soft white cat ears:1.4), (fluffy white cat tails behind shoulders:1.3), (no legs, translucent wispy ectoplasm ghost tail fading into mist:1.4), masterpiece, high quality';
+    const subject06Outfit='(black off-shoulder mini dress with ruffled hem:1.3), (large white ruffled collar with white ribbon bow at neck:1.4), (heart-shaped chest cutout below collar:1.4), (black off-shoulder sleeves with wide white frilled cuffs:1.3), fluffy layered white tulle petticoat peeking out beneath hem, masterpiece, high quality,';
+    html=html.replace(/\{name:"SUBJECT 06",file:"character-06\.jpg",appearance:"\[캐릭터 6 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 6 의상 프롬프트를 입력하세요\]"\}/,
+      `{name:"네마쨩",file:"character-06.jpg",appearance:${JSON.stringify(subject06Appearance)},outfit:${JSON.stringify(subject06Outfit)}}`);
+
+    html=html.replace('{name:"CONTACT 01",desc:"SNS account",label:"OPEN LINK ↗",url:"https://example.com",file:"friend-01.jpg"}',
+      '{name:"유한",desc:"@defined__be",label:"",url:"https://defined.luv3r.me/",file:"friend-01.jpg"}');
+
+    html=html.replace(/<textarea id="appearancePrompt"[^>]*><\/textarea>/,'<div id="appearancePrompt" class="prompt-text"></div>');
+    html=html.replace(/<textarea id="outfitPrompt"[^>]*><\/textarea>/,'<div id="outfitPrompt" class="prompt-text"></div>');
+    html=html.replaceAll('appearancePrompt.value','appearancePrompt.textContent');
+    html=html.replaceAll('outfitPrompt.value','outfitPrompt.textContent');
+    html=html.replaceAll('field.value','field.textContent');
+
+    html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
+    html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
+    html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
+    html=html.replace(/<p class="archive-note">Friends[’'] profile photos and links\.<\/p>/i,'');
+
+    html=html.replace('</head>','<style>.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.friend-photo{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}.prompt-text{width:100%;min-height:112px;margin:0;padding:13px;border:1px solid var(--line);background:#121411;color:var(--text);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#friendsList .friend-row:first-child{grid-template-columns:72px minmax(0,1fr);cursor:pointer}#friendsList .friend-row:first-child .friend-link{display:none!important}@media(max-width:430px){.friend-photo{width:56px!important;height:56px!important}}</style></head>');
+
+    html=html.replace('</body>','<script>(()=>{const row=document.querySelector("#friendsList .friend-row:first-child");const link=row&&row.querySelector(".friend-link");if(!row||!link)return;row.setAttribute("role","link");row.setAttribute("tabindex","0");const go=()=>{window.location.href="https://defined.luv3r.me/"};row.addEventListener("click",go);row.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventPreventDefault();go()}})})();</script></body>');
+
+    document.open(); document.write(html); document.close();
+  }catch(error){
+    document.getElementById('loading').textContent='ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH.';
+  }
+})();
+</script>
 </body>
 </html>
