@@ -17,7 +17,7 @@
     const response=await fetch(source,{cache:'no-store'});
     if(!response.ok) throw new Error('Unable to load the archive');
     let html=await response.text();
-    html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
+    html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','<span class="music-label">AUDIO<br>LOG</span>');
     html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
     html=html.replaceAll('src="images/',`src="${imageBase}`);
     html=html.replace('https://x.com/your-id','https://x.com/c0rt1s0ll?s=11');
@@ -77,7 +77,138 @@
     html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
     html=html.replace(/<p class="archive-note">Friends[’'] profile photos and links\.<\/p>/i,'');
     html=html.replaceAll('외형과 의상을 각각 입력하고 필요한 프롬프트만 복사하세요.','');
-    html=html.replace('</head>','<style>.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.data-row dt{align-self:center!important;display:flex!important;align-items:center!important}.friend-photo{width:112px!important;height:112px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}.friend-photo img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}.prompt-text{width:100%;min-height:112px;margin:0;padding:13px;border:1px solid var(--line);background:#121411;color:var(--text);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#friendsList .friend-row:nth-child(1),#friendsList .friend-row:nth-child(2),#friendsList .friend-row:nth-child(3),#friendsList .friend-row:nth-child(4),#friendsList .friend-row:nth-child(5),#friendsList .friend-row:nth-child(6),#friendsList .friend-row:nth-child(7){position:relative;grid-template-columns:112px minmax(0,1fr)!important;gap:16px!important;align-items:center!important;cursor:pointer}#friendsList .friend-row:nth-child(1) .friend-link,#friendsList .friend-row:nth-child(2) .friend-link,#friendsList .friend-row:nth-child(3) .friend-link,#friendsList .friend-row:nth-child(4) .friend-link,#friendsList .friend-row:nth-child(5) .friend-link,#friendsList .friend-row:nth-child(6) .friend-link,#friendsList .friend-row:nth-child(7) .friend-link{position:absolute;inset:0;z-index:2;font-size:0!important}@media(max-width:430px){.friend-photo{width:88px!important;height:88px!important}#friendsList .friend-row:nth-child(1),#friendsList .friend-row:nth-child(2),#friendsList .friend-row:nth-child(3),#friendsList .friend-row:nth-child(4),#friendsList .friend-row:nth-child(5),#friendsList .friend-row:nth-child(6),#friendsList .friend-row:nth-child(7){grid-template-columns:88px minmax(0,1fr)!important;gap:12px!important}}</style></head>');
+
+    const customStyles = `<style>
+      /* 1페이지 표지 다크 랩 업그레이드 */
+      .cover-page {
+        position: relative !important;
+        min-height: calc(100vh - 110px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 40px 22px !important;
+        border: 1px solid rgba(69, 184, 116, 0.25) !important;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(69, 184, 116, 0.11) 0%, rgba(16, 17, 15, 0) 68%),
+          linear-gradient(rgba(69, 184, 116, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(69, 184, 116, 0.04) 1px, transparent 1px),
+          #121411 !important;
+        background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100% !important;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75) !important;
+      }
+      .cover-page::before, .cover-page::after {
+        content: "" !important;
+        position: absolute !important;
+        width: 18px !important;
+        height: 18px !important;
+        border-color: #45b874 !important;
+        border-style: solid !important;
+        pointer-events: none !important;
+      }
+      .cover-page::before {
+        top: 12px !important; left: 12px !important;
+        border-width: 2px 0 0 2px !important;
+      }
+      .cover-page::after {
+        bottom: 12px !important; right: 12px !important;
+        border-width: 0 2px 2px 0 !important;
+      }
+      .cover-title, .hero-title {
+        font-size: clamp(2.6rem, 11vw, 4rem) !important;
+        line-height: 0.96 !important;
+        letter-spacing: -0.02em !important;
+        text-shadow: 0 0 24px rgba(69, 184, 116, 0.22) !important;
+      }
+      .cover-page .btn-primary, .cover-page button {
+        width: 100% !important;
+        max-width: 300px !important;
+        padding: 16px 20px !important;
+        margin-top: 22px !important;
+        letter-spacing: 0.14em !important;
+        box-shadow: 0 0 20px rgba(69, 184, 116, 0.25) !important;
+      }
+
+      /* 2페이지 추천곡 버튼을 PERSONAL FILE 우측 상단으로 배치 */
+      .page[data-page="1"] .page-header,
+      section:nth-of-type(2) .page-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+      }
+      .music-box, .music-wrap {
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+      }
+      .music-trigger, .music-btn {
+        width: 58px !important;
+        height: 58px !important;
+        padding: 6px !important;
+        border: 1px solid rgba(69, 184, 116, 0.45) !important;
+        background: #171a16 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        box-shadow: 0 0 12px rgba(69, 184, 116, 0.12) !important;
+      }
+      .music-label {
+        font-size: 8.5px !important;
+        line-height: 1.15 !important;
+        letter-spacing: 0.05em !important;
+        text-align: center !important;
+        color: #9aa396 !important;
+      }
+
+      /* 3페이지 기밀 봉투 페이지 글자 줄바꿈 및 레이아웃 정돈 */
+      .page[data-page="2"] h1,
+      .page[data-page="2"] h2,
+      section:nth-of-type(3) h1,
+      section:nth-of-type(3) h2 {
+        font-size: clamp(1.32rem, 5.4vw, 1.85rem) !important;
+        line-height: 1.25 !important;
+        word-break: keep-all !important;
+        letter-spacing: -0.01em !important;
+      }
+      .envelope, .sealed-envelope {
+        aspect-ratio: 16 / 10 !important;
+        max-height: 220px !important;
+        margin: 22px auto !important;
+      }
+      .envelope-seal {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        width: 62px !important;
+        height: 62px !important;
+        font-size: 14px !important;
+      }
+
+      /* 기존 커스텀 스타일 유지 */
+      .data-row dt { align-self: center !important; display: flex !important; align-items: center !important; }
+      .friend-photo { width: 112px !important; height: 112px !important; aspect-ratio: 1 !important; object-fit: cover !important; border-radius: 0 !important; }
+      .friend-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+      .prompt-text { width: 100%; min-height: 112px; margin: 0; padding: 13px; border: 1px solid var(--line); background: #121411; color: var(--text); font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+      #friendsList .friend-row:nth-child(1), #friendsList .friend-row:nth-child(2), #friendsList .friend-row:nth-child(3), #friendsList .friend-row:nth-child(4), #friendsList .friend-row:nth-child(5), #friendsList .friend-row:nth-child(6), #friendsList .friend-row:nth-child(7) {
+        position: relative; grid-template-columns: 112px minmax(0, 1fr) !important; gap: 16px !important; align-items: center !important; cursor: pointer;
+      }
+      #friendsList .friend-row:nth-child(1) .friend-link, #friendsList .friend-row:nth-child(2) .friend-link, #friendsList .friend-row:nth-child(3) .friend-link, #friendsList .friend-row:nth-child(4) .friend-link, #friendsList .friend-row:nth-child(5) .friend-link, #friendsList .friend-row:nth-child(6) .friend-link, #friendsList .friend-row:nth-child(7) .friend-link {
+        position: absolute; inset: 0; z-index: 2; font-size: 0 !important;
+      }
+      @media (max-width: 430px) {
+        .friend-photo { width: 88px !important; height: 88px !important; }
+        #friendsList .friend-row:nth-child(1), #friendsList .friend-row:nth-child(2), #friendsList .friend-row:nth-child(3), #friendsList .friend-row:nth-child(4), #friendsList .friend-row:nth-child(5), #friendsList .friend-row:nth-child(6), #friendsList .friend-row:nth-child(7) {
+          grid-template-columns: 88px minmax(0, 1fr) !important; gap: 12px !important;
+        }
+      }
+    </style></head>`;
+
+    html=html.replace('</head>', customStyles);
     document.open(); document.write(html); document.close();
   }catch(error){document.getElementById('loading').textContent='ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH.';}
 })();
