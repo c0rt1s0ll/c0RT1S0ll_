@@ -5,83 +5,740 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10110f">
 <title>PROJECT: HORMAO — TOP SECRET</title>
-<style>body{margin:0;background:#10110f;color:#f2f0ec;font:16px system-ui,sans-serif}.loading{min-height:100vh;display:grid;place-items:center;color:#45b874;text-align:center;padding:24px}</style>
+<style>
+  :root {
+    --bg: #10110f;
+    --panel: #161816;
+    --panel-2: #1c1f1c;
+    --line: rgba(255, 255, 255, 0.11);
+    --line-green: rgba(69, 184, 116, 0.35);
+    --text: #f2f0ec;
+    --muted: rgba(242, 240, 236, 0.58);
+    --green: #45b874;
+    --pink: #f29cb8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans);
+    min-height: 100dvh;
+  }
+
+  /* 상단 고정 시스템 바 (모든 페이지 공통 한 줄 고정) */
+  .sys-bar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(16, 17, 15, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font: 600 10px var(--mono); letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .sys-left {
+    color: var(--green);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sys-right {
+    display: flex; align-items: center; gap: 5px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sys-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 8px var(--green);
+    flex-shrink: 0;
+  }
+
+  /* 메인 컨테이너 */
+  .app-wrap {
+    max-width: 520px; margin: 0 auto;
+    padding: 20px 18px 92px;
+    min-height: calc(100dvh - 42px);
+    display: flex; flex-direction: column;
+  }
+  .page { display: none; flex-direction: column; gap: 16px; animation: fadeIn 0.2s ease; }
+  .page.active { display: flex; flex: 1; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 공통 타이포 */
+  .eyebrow { font: 600 11px var(--mono); letter-spacing: 0.14em; color: var(--green); margin: 0 0 4px; text-transform: uppercase; }
+  .page-title { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+  .page-title span { color: var(--green); }
+  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .pill-badge {
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+    color: var(--muted); font: 500 11px var(--mono); white-space: nowrap;
+  }
+
+  /* 1페이지: 파일(폴더) 모양 표지 + 정중앙 배치 */
+  .page[data-page="0"] {
+    justify-content: center;
+    align-items: center;
+  }
+  .folder-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .folder-tab {
+    align-self: flex-start;
+    background: var(--panel);
+    border: 1px solid var(--line-green);
+    border-bottom: none;
+    border-radius: 14px 18px 0 0;
+    padding: 8px 18px 7px;
+    font: 700 11px var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--green);
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
+  }
+  .cover-box {
+    width: 100%;
+    padding: 26px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line-green);
+    border-radius: 0 18px 18px 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    display: flex; flex-direction: column; gap: 18px;
+    position: relative;
+  }
+  .cover-tag { font: 700 11px var(--mono); color: var(--green); letter-spacing: 0.12em; }
+  .cover-title { font-size: 38px; font-weight: 900; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+  .cover-title span { color: var(--green); display: block; }
+  .cover-meta {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 12px 0; display: flex; flex-direction: column; gap: 6px;
+    font: 12px var(--mono); color: var(--muted);
+  }
+  .cover-meta div { display: flex; justify-content: space-between; }
+  .cover-meta strong { color: var(--text); font-weight: 600; }
+  .btn-primary {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: var(--green); color: #0c120e;
+    font: 800 13px var(--mono); letter-spacing: 0.08em; cursor: pointer;
+  }
+  .btn-primary:active { opacity: 0.85; }
+
+  /* 2페이지: PROFILE */
+  .profile-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .profile-top { display: flex; align-items: center; gap: 14px; }
+  .profile-img-wrap {
+    width: 84px; height: 84px; border-radius: 14px; overflow: hidden;
+    background: var(--panel-2); border: 1px solid var(--line); flex-shrink: 0;
+    position: relative; display: grid; place-items: center;
+  }
+  .profile-img-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .ph-text { position: absolute; font: 9px var(--mono); color: rgba(255,255,255,0.28); text-align: center; padding: 4px; z-index: 1; }
+  .profile-name { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+  .profile-id { font: 12px var(--mono); color: var(--green); }
+  .info-block {
+    background: #121412; border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .info-label { font: 700 10.5px var(--mono); color: var(--green); letter-spacing: 0.1em; }
+  .info-desc { font-size: 13px; line-height: 1.55; color: var(--text); margin: 0; }
+  .conn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .conn-item {
+    background: #121412; border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 12px; text-decoration: none; color: var(--text);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .conn-item span:first-child { font: 700 10px var(--mono); color: var(--muted); }
+  .conn-item span:last-child { font: 700 13px var(--mono); color: var(--green); }
+
+  /* 3페이지: MUSIC */
+  .track-list { display: flex; flex-direction: column; gap: 10px; }
+  .track-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 15px; text-decoration: none; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .track-card:active { border-color: var(--green); }
+  .track-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .track-num {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(69, 184, 116, 0.12); border: 1px solid var(--line-green);
+    color: var(--green); font: 800 12px var(--mono);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .track-info { min-width: 0; }
+  .track-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .track-play { font: 700 11px var(--mono); color: var(--green); flex-shrink: 0; }
+
+  /* 4페이지: CHARACTERS (3열 그리드) */
+  .char-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .char-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 7px 7px 9px; display: flex; flex-direction: column; gap: 7px; cursor: pointer;
+  }
+  .char-card:active { transform: scale(0.96); border-color: var(--green); }
+  .char-thumb {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px;
+    background: var(--panel-2); overflow: hidden; display: grid; place-items: center;
+  }
+  .char-thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .char-name { font-size: 12.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 5페이지: PAIR (COUPLE ARCHIVE) */
+  .pair-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 13px;
+  }
+  .pair-media {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px;
+    background: var(--panel-2); border: 1px solid var(--line); overflow: hidden;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .pair-media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .pair-tap-btn {
+    position: absolute; right: 10px; bottom: 10px; z-index: 3;
+    background: rgba(16, 17, 15, 0.85); color: var(--text);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px; font: 600 10.5px var(--mono); cursor: pointer;
+  }
+  .pair-names { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
+  .pair-names span { color: var(--pink); margin: 0 6px; }
+  .narrative-box {
+    background: #121412; border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .narrative-label { font: 700 10.5px var(--mono); color: var(--pink); letter-spacing: 0.08em; }
+  .narrative-text { font-size: 13px; line-height: 1.6; color: rgba(242, 240, 236, 0.85); margin: 0; white-space: pre-wrap; }
+  .pair-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair-nav-btn {
+    padding: 12px; border-radius: 12px; background: var(--panel-2);
+    border: 1px solid var(--line); color: var(--text);
+    font: 700 12px var(--mono); cursor: pointer;
+  }
+  .pair-nav-btn:active { border-color: var(--green); color: var(--green); }
+
+  /* 6페이지: 지인 링크 (하단 블러 높이 축소) */
+  .friend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .friend-card {
+    position: relative; aspect-ratio: 1 / 1.08; border-radius: 18px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    overflow: hidden; text-decoration: none; display: grid; place-items: center;
+  }
+  .friend-card:active { transform: scale(0.97); }
+  .friend-card img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .friend-blur-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    padding: 9px 12px 8px;
+    background: linear-gradient(180deg, rgba(16, 17, 15, 0.25) 0%, rgba(16, 17, 15, 0.86) 100%);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .friend-name { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.15; }
+  .friend-handle { font-size: 10px; color: rgba(255, 255, 255, 0.72); margin-top: 1px; }
+  .friend-arrow { color: #ff7b89; font-size: 13px; font-weight: 800; }
+
+  /* 하단 고정 내비게이션 (← BACK / 페이지 점 / NEXT →) */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(16, 17, 15, 0.92); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+  }
+  .bottom-inner {
+    max-width: 520px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .nav-btn {
+    padding: 9px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--text); font: 700 11.5px var(--mono); cursor: pointer;
+  }
+  .nav-btn.next { background: rgba(69, 184, 116, 0.14); border-color: var(--line-green); color: var(--green); }
+  .nav-btn:disabled { opacity: 0.28; pointer-events: none; }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot {
+    width: 18px; height: 4px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18); cursor: pointer; transition: background 0.2s;
+  }
+  .dot.active { background: var(--green); }
+
+  /* 프롬프트 바텀시트 모달 */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 520px; max-height: 82dvh; overflow-y: auto;
+    background: #161816; border-top: 1px solid var(--line);
+    border-radius: 22px 22px 0 0; padding: 12px 18px 28px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-handle { width: 36px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.24); margin: 0 auto; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; }
+  .modal-title { font-size: 16px; font-weight: 800; }
+  .modal-close { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+  .prompt-card { background: #111211; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .prompt-top { display: flex; align-items: center; justify-content: space-between; font: 700 11px var(--mono); color: var(--green); }
+  .copy-btn { background: rgba(69, 184, 116, 0.16); border: 1px solid var(--line-green); color: var(--green); border-radius: 8px; padding: 4px 10px; font: 700 10.5px var(--mono); cursor: pointer; }
+  .prompt-body { font: 12px/1.6 var(--mono); color: #e4e4ec; white-space: pre-wrap; word-break: break-word; }
+
+  /* 클릭/터치 시 별 폭죽 파티클 */
+  .star-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    font-weight: 900;
+    user-select: none;
+    animation: starFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes starFly {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+    }
+  }
+</style>
 </head>
 <body>
-<p class="loading" id="loading">PROJECT: HORMAO // LOADING FILE…</p>
+
+<header class="sys-bar">
+  <span class="sys-left">PROJECT: HORMAO // ARCHIVE SYSTEM</span>
+  <span class="sys-right"><span class="sys-dot"></span>SYSTEM ONLINE</span>
+</header>
+
+<main class="app-wrap">
+  <!-- 1페이지: 파일(폴더) 모양 표지 -->
+  <section class="page active" data-page="0">
+    <div class="folder-wrap">
+      <div class="folder-tab">FILE // NO. 010</div>
+      <div class="cover-box">
+        <div class="cover-tag">RESTRICTED DOSSIER ACCESS LEVEL 05</div>
+        <h1 class="cover-title">PROJECT:<span>HORMAO</span></h1>
+        <div class="cover-meta">
+          <div><span>CLASSIFICATION</span><strong>TOP SECRET // EYES ONLY</strong></div>
+          <div><span>FILE NO.</span><strong>010</strong></div>
+          <div><span>STATUS</span><strong style="color:var(--green)">CLASSIFIED</strong></div>
+        </div>
+        <p style="margin:0;font:11px var(--mono);color:var(--muted)">UNAUTHORIZED ACCESS PROHIBITED</p>
+        <button type="button" class="btn-primary" onclick="goPage(1)">OPEN CLASSIFIED FILE ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2페이지: PROFILE -->
+  <section class="page" data-page="1">
+    <div>
+      <p class="eyebrow">01 / PERSONAL DOSSIER</p>
+      <h2 class="page-title">PERSONAL <span>FILE</span></h2>
+    </div>
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-img-wrap">
+          <span class="ph-text">images/profile.jpg</span>
+          <img src="https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/profile.jpg" alt="Cortisol" onerror="this.src='https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/main-character.jpg';this.onerror=null;">
+        </div>
+        <div>
+          <h3 class="profile-name">코르티솔 Cortisol</h3>
+          <div class="profile-id">@cortisoll // FILE 010</div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-label">ABOUT ME</span>
+        <p class="info-desc">아카이브 시스템 관리 및 자캐 기록 보관소입니다.</p>
+      </div>
+      <div class="info-block">
+        <span class="info-label">PERSONALITY</span>
+        <p class="info-desc">나른하고 조용한 편이지만 좋아하는 취향에는 진심입니다.</p>
+      </div>
+      <div class="info-block">
+        <span class="info-label">LOVES</span>
+        <p class="info-desc">자캐 덕질, 페어 서사, 음악 감상, 일러스트 프롬프트</p>
+      </div>
+
+      <div class="info-label" style="margin-top:2px">CONNECTION</div>
+      <div class="conn-grid">
+        <a class="conn-item" href="https://x.com/c0rt1s0ll?s=11" target="_blank" rel="noopener noreferrer">
+          <span>X (TWITTER)</span>
+          <span>@cortisoll ↗</span>
+        </a>
+        <a class="conn-item" href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">
+          <span>DISCORD</span>
+          <span>cort1sOll ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3페이지: MUSIC -->
+  <section class="page" data-page="2">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">PLAYLIST // YOUTUBE</p>
+        <h2 class="page-title">MUSIC</h2>
+      </div>
+      <span class="pill-badge">Tap to play</span>
+    </div>
+    <div class="track-list" id="trackList"></div>
+  </section>
+
+  <!-- 4페이지: CHARACTERS (3열 그리드) -->
+  <section class="page" data-page="3">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">SUBJECT ARCHIVE</p>
+        <h2 class="page-title">CHARACTERS</h2>
+      </div>
+      <span class="pill-badge">Tap to copy</span>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <!-- 5페이지: PAIR (COUPLE ARCHIVE) -->
+  <section class="page" data-page="4">
+    <div>
+      <p class="eyebrow">COUPLE ARCHIVE</p>
+      <h2 class="page-title">PAIR</h2>
+    </div>
+    <div class="pair-card">
+      <div class="pair-media" onclick="openPairModal()">
+        <span class="ph-text" id="pairPh">images/pair-01.jpg</span>
+        <img id="pairImg" src="" alt="Pair" onerror="this.style.display='none'">
+        <button type="button" class="pair-tap-btn">Tap for appearance prompts</button>
+      </div>
+      <div class="pair-names" id="pairNames">나정욱 <span>×</span> 민하린</div>
+      <div class="narrative-box">
+        <span class="narrative-label">NARRATIVE // 서사</span>
+        <p class="narrative-text" id="pairNarrative"></p>
+      </div>
+      <div class="pair-nav">
+        <button type="button" class="pair-nav-btn" onclick="movePair(-1)">&lt; PREV</button>
+        <button type="button" class="pair-nav-btn" onclick="movePair(1)">NEXT &gt;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6페이지: 지인 링크 (JOYERO) -->
+  <section class="page" data-page="5">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">CONNECTED ARCHIVES</p>
+        <h2 class="page-title">JOYERO</h2>
+      </div>
+      <span class="pill-badge">7 LINKS</span>
+    </div>
+    <div class="friend-grid" id="friendGrid"></div>
+  </section>
+</main>
+
+<!-- 하단 고정 네비게이션 -->
+<nav class="bottom-nav">
+  <div class="bottom-inner">
+    <button type="button" class="nav-btn" id="prevBtn" onclick="goPage(curPage - 1)">← BACK</button>
+    <div class="dots" id="dotsWrap"></div>
+    <button type="button" class="nav-btn next" id="nextBtn" onclick="goPage(curPage + 1)">NEXT →</button>
+  </div>
+</nav>
+
+<!-- 프롬프트 팝업 모달 -->
+<div class="modal-bg" id="promptModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">CHARACTER</div>
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
-(async()=>{
-  const source='https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/71e478caf1e8bfdd695f6ce36ee5afe45dedb8b1/index.html';
-  const imageBase='https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/';
-  try{
-    const response=await fetch(source,{cache:'no-store'});
-    if(!response.ok) throw new Error('Unable to load the archive');
-    let html=await response.text();
-    html=html.replace('<span class="music-label">SONG<br>RECOMMENDATIONS</span>','');
-    html=html.replace('<p class="music-hint">음표를 눌러 추천곡 보기</p>','');
-    html=html.replaceAll('src="images/',`src="${imageBase}`);
-    html=html.replace('https://x.com/your-id','https://x.com/c0rt1s0ll?s=11');
-    html=html.replace('@your-id','@c0rt1s0ll');
-    html=html.replace('https://open.kakao.com/o/your-link','https://open.kakao.com/me/c0rt1s0ll');
-    html=html.replace('ENTER OPEN CHAT','c0rt1s0ll');
-    html=html.replace(/<div class="data-row"><dt>KAKAO(?: OPEN CHAT)?<\/dt><dd><a[^>]*>[^<]*<\/a><\/dd><\/div>/,
-      '<div class="data-row"><dt>KAKAO</dt><dd><a href="https://open.kakao.com/me/c0rt1s0ll" target="_blank" rel="noopener noreferrer">c0rt1s0ll ↗</a></dd></div>'
-      + '<div class="data-row"><dt>DISCORD</dt><dd><a href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">c0rt1s0ll ↗</a></dd></div>');
-    html=html.replace(/const mainPrompt=\{appearance:"[^"]*",outfit:"[^"]*"\};/,
-      'const mainPrompt={appearance:"1girl, solo, mature female, slender, (minimalist black \'010\' number tattoo inked on left shoulder:1.3), (exposed left shoulder:1.2), fair white skin, half-lidded deep green eyes, a tired expressionless face, (multicolored hair, two-tone hair:1.3), (black lob with a thick white streak in the center front bangs:1.5), (white money-piece highlights on center bangs:1.4), (half-up short black ponytail on the crown:1.3), spiky layered anime hair texture, masterpiece, high quality",outfit:"sleeveless light olive turtleneck crop top, brown jacket tied around waist, light browny olive shorts, adhesive bandage on left knee, white leg warmers, brown sneakers"};');
-    const subject06Appearance='1girl, solo, mature female, slender, (ghost girl, nekomata:1.3), floating pale-blue ghostly wisps and glowing spirit orbs around, fair white skin, sleepy half-lidded red eyes, (single tiny cute fang peeking from mouth:1.3), light lavender-white hair, (high messy bun:1.3), (long side bangs framing face:1.2), (soft white cat ears:1.4), (fluffy white cat tails behind shoulders:1.3), (no legs, translucent wispy ectoplasm ghost tail fading into mist:1.4), masterpiece, high quality';
-    const subject06Outfit='(black off-shoulder mini dress with ruffled hem:1.3), (large white ruffled collar with white ribbon bow at neck:1.4), (heart-shaped chest cutout below collar:1.4), (black off-shoulder sleeves with wide white frilled cuffs:1.3), fluffy layered white tulle petticoat peeking out beneath hem, masterpiece, high quality,';
-    html=html.replace(/\{name:"SUBJECT 06",file:"character-06\.jpg",appearance:"\[캐릭터 6 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 6 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"네마쨩",file:"character-06.jpg",appearance:${JSON.stringify(subject06Appearance)},outfit:${JSON.stringify(subject06Outfit)}}`);
-    const subject02Appearance='1girl, solo, mature female, pale skin, (soft white bob hair with messy front bangs:1.2), (bright light-blue eyes:1.2), (charming eye shape:1.2), (small \'X\'-shaped black hairpins on the left side:1.3), (giant red ribbon tied behind the head:1.5), masterpiece, high quality,';
-    const subject02Outfit='a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top';
-    html=html.replace(/\{name:"SUBJECT 02",file:"character-02\.jpg",appearance:"\[캐릭터 2 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 2 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"리보니",file:"character-02.jpg",appearance:${JSON.stringify(subject02Appearance)},outfit:${JSON.stringify(subject02Outfit)}}`);
-    const subject03Appearance='1girl, solo, white hair, long hair, (white cat ears:1.5), ( two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality,';
-    const subject03Outfit='black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers';
-    html=html.replace(/\{name:"SUBJECT 03",file:"character-03\.jpg",appearance:"\[캐릭터 3 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 3 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"미나리",file:"character-03.jpg",appearance:${JSON.stringify(subject03Appearance)},outfit:${JSON.stringify(subject03Outfit)}}`);
-    const subject04Appearance='1boy, solo, mature male, (handsome pretty-boy:1.3), fair skin, (voluminous messy dark brown hair light brown bangs completely covering eyes:1.3), (eyes hidden behind bangs:1.3), (bloody red eyes:1.4), (wearing thin silver-rimmed rectangular glasses:1.5), (pair of small black demon horns on top of head: 1.3), (a thin black demon tail:1.3), (white adhesive bandage on left cheek: 1.2), two black hoop piercings on right earlobe, shy expression, masterpiece, high quality';
-    const subject04Outfit='white collared dress shirt, black slacks, white socks, polished black dress shoes';
-    html=html.replace(/\{name:"SUBJECT 04",file:"character-04\.jpg",appearance:"\[캐릭터 4 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 4 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"론",file:"character-04.jpg",appearance:${JSON.stringify(subject04Appearance)},outfit:${JSON.stringify(subject04Outfit)}}`);
-    const subject05Appearance='1boy, solo, mature boy, handsome pretty-boy demon, fair skin with faint cheek blush, (voluminous medium-brown hair with face-framing side locks and parted bangs:1.3), (red flower crown with green leaves on head:1.3), (thin black demon tail with arrow tip:1.3), black cross dangling earring on right ear, (sly white eyes:1.3),';
-    const subject05Outfit='fingerless black gloves, black-and-white raglan t-shirt layered over a crisp light grey collared dress shirt with collar peeking out, black ripped-knee jeans, white high-top sneakers,';
-    html=html.replace(/\{name:"SUBJECT 05",file:"character-05\.jpg",appearance:"\[캐릭터 5 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 5 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"로니",file:"character-05.jpg",appearance:${JSON.stringify(subject05Appearance)},outfit:${JSON.stringify(subject05Outfit)}}`);
-    const subject07Appearance='1girl, solo, mature female, (handsome yet pretty female:1.3), (elf with long pointed ears:1.3), (messy layered wolf-cut medium-to-long hair with wispy flipped-out ends:1.4), (parted see-through bangs framing face:1.3), (bright light peach-orange hair:1.3), (sharp half-lidded eyes with muted dark red irises:1.3), (white adhesive bandage on right cheek:1.3), (long thin peach devil tail with heart-shaped tip:1.3), (cool and confident smirk:1.3), masterpiece, high quality';
-    const subject07Outfit='white collared dress shirt, black necktie, fitted black vest, tailored black slacks, polished black dress shoes';
-    html=html.replace(/\{name:"SUBJECT 07",file:"character-07\.jpg",appearance:"\[캐릭터 7 외형 프롬프트를 입력하세요\]",outfit:"\[캐릭터 7 의상 프롬프트를 입력하세요\]"\}/,
-      `{name:"소나타",file:"character-07.jpg",appearance:${JSON.stringify(subject07Appearance)},outfit:${JSON.stringify(subject07Outfit)}}`);
-    html=html.replace('{name:"CONTACT 01",desc:"SNS account",label:"OPEN LINK ↗",url:"https://example.com",file:"friend-01.jpg"}',
-      '{name:"아히",desc:"@AHEE02_",label:"",url:"https://sinahee.github.io/AHI/",file:"friend-01.jpg"}');
-    html=html.replace(/\{name:"CONTACT 02",desc:"[^"]*",label:"[^"]*",url:"[^"]*",file:"friend-02\.jpg"\}/,
-      '{name:"유한",desc:"@defined__be",label:"",url:"https://defined.luv3r.me/",file:"friend-02.JPG"}');
-    html=html.replace(/\{name:"CONTACT 03",desc:"[^"]*",label:"[^"]*",url:"[^"]*",file:"friend-03\.jpg"\}/,
-      '{name:"허거덩",desc:"@ouoeeee0",label:"",url:"https://kyoon040300-lab.github.io/ouoeeee/",file:"friend-03.JPG"}');
-    html=html.replace(/\{name:"CONTACT 04",desc:"[^"]*",label:"[^"]*",url:"[^"]*",file:"friend-04\.jpg"\}/,
-      '{name:"월영",desc:"@_wolyeong_",label:"",url:"https://wolyeong.luv3r.me/",file:"friend-04.jpg"}');
-    html=html.replace("const friendsList=document.getElementById('friendsList');",
-      'friends.push('
-      + '{name:"누리",desc:"@kyy_pup",label:"",url:"https://kyypup.luv3r.me/",file:"friend-05.jpg"},'
-      + '{name:"영일",desc:"@0x206f",label:"",url:"https://0x206f-archive.vercel.app",file:"friend-06.jpg"},'
-      + '{name:"먐미",desc:"@deary0urcat",label:"",url:"https://myammi.luv3r.me/",file:"friend-07.jpg"}'
-      + ');const friendsList=document.getElementById(\'friendsList\');');
-    html=html.replace(/<textarea id="appearancePrompt"[^>]*><\/textarea>/,'<div id="appearancePrompt" class="prompt-text"></div>');
-    html=html.replace(/<textarea id="outfitPrompt"[^>]*><\/textarea>/,'<div id="outfitPrompt" class="prompt-text"></div>');
-    html=html.replaceAll('appearancePrompt.value','appearancePrompt.textContent');
-    html=html.replaceAll('outfitPrompt.value','outfitPrompt.textContent');
-    html=html.replaceAll('field.value','field.textContent');
-    html=html.replace(/<span class="slot-label">MAIN CHARACTER IMAGE<br>images\/main-character\.jpg<\/span>/,'');
-    html=html.replace(/<span class="envelope-text">[\s\S]*?<\/span>/,'');
-    html=html.replace(/<p class="archive-note">Six character image and prompt slots\.<\/p>/i,'');
-    html=html.replace(/<p class="archive-note">Friends[’'] profile photos and links\.<\/p>/i,'');
-    html=html.replaceAll('외형과 의상을 각각 입력하고 필요한 프롬프트만 복사하세요.','');
-    html=html.replace(/\s*THE FILE/g,'');
-    html=html.replace('</head>','<style>.envelope-seal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:62px!important;height:62px!important;font-size:14px!important}.data-row dt{align-self:center!important;display:flex!important;align-items:center!important}.friend-photo{width:112px!important;height:112px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:0!important}.friend-photo img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}.prompt-text{width:100%;min-height:112px;margin:0;padding:13px;border:1px solid var(--line);background:#121411;color:var(--text);font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}#friendsList .friend-row:nth-child(1),#friendsList .friend-row:nth-child(2),#friendsList .friend-row:nth-child(3),#friendsList .friend-row:nth-child(4),#friendsList .friend-row:nth-child(5),#friendsList .friend-row:nth-child(6),#friendsList .friend-row:nth-child(7){position:relative;grid-template-columns:112px minmax(0,1fr)!important;gap:16px!important;align-items:center!important;cursor:pointer}#friendsList .friend-row:nth-child(1) .friend-link,#friendsList .friend-row:nth-child(2) .friend-link,#friendsList .friend-row:nth-child(3) .friend-link,#friendsList .friend-row:nth-child(4) .friend-link,#friendsList .friend-row:nth-child(5) .friend-link,#friendsList .friend-row:nth-child(6) .friend-link,#friendsList .friend-row:nth-child(7) .friend-link{position:absolute;inset:0;z-index:2;font-size:0!important}@media(max-width:430px){.friend-photo{width:88px!important;height:88px!important}#friendsList .friend-row:nth-child(1),#friendsList .friend-row:nth-child(2),#friendsList .friend-row:nth-child(3),#friendsList .friend-row:nth-child(4),#friendsList .friend-row:nth-child(5),#friendsList .friend-row:nth-child(6),#friendsList .friend-row:nth-child(7){grid-template-columns:88px minmax(0,1fr)!important;gap:12px!important}}</style></head>');
-    document.open(); document.write(html); document.close();
-  }catch(error){document.getElementById('loading').textContent='ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH.';}
-})();
+const IMG_BASE = 'https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/';
+
+/* 클릭/터치 시 별 폭죽 연출 */
+document.addEventListener('pointerdown', (e) => {
+  const symbols = ['✦', '★', '✧', '⋆'];
+  const colors = ['#45b874', '#f2f0ec', '#f29cb8', '#8ce9b0'];
+  const count = 8;
+
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('span');
+    star.className = 'star-burst';
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    star.style.left = `${e.clientX}px`;
+    star.style.top = `${e.clientY}px`;
+    star.style.color = colors[Math.floor(Math.random() * colors.length)];
+    star.style.fontSize = `${10 + Math.random() * 8}px`;
+
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const dist = 28 + Math.random() * 38;
+    star.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    star.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+    star.style.setProperty('--rot', `${(Math.random() - 0.5) * 240}deg`);
+
+    document.body.appendChild(star);
+    star.addEventListener('animationend', () => star.remove());
+  }
+});
+
+/* 1. MUSIC 데이터 */
+const TRACKS = [
+  { num: "01", title: "TRACK 01 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
+  { num: "02", title: "TRACK 02 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
+  { num: "03", title: "TRACK 03 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
+  { num: "04", title: "TRACK 04 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
+  { num: "05", title: "TRACK 05 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" }
+];
+
+/* 2. CHARACTERS 데이터 */
+const CHARACTERS = [
+  {
+    name: "코르티솔", file: "character-01.jpg", fallback: "main-character.jpg",
+    appearance: "1girl, solo, mature female, slender, (minimalist black '010' number tattoo inked on left shoulder:1.3), (exposed left shoulder:1.2), fair white skin, half-lidded deep green eyes, a tired expressionless face, (multicolored hair, two-tone hair:1.3), (black lob with a thick white streak in the center front bangs:1.5), (white money-piece highlights on center bangs:1.4), (half-up short black ponytail on the crown:1.3), spiky layered anime hair texture, masterpiece, high quality",
+    outfit: "sleeveless light olive turtleneck crop top, brown jacket tied around waist, light browny olive shorts, adhesive bandage on left knee, white leg warmers, brown sneakers"
+  },
+  {
+    name: "리보니", file: "character-02.jpg",
+    appearance: "1girl, solo, mature female, pale skin, (soft white bob hair with messy front bangs:1.2), (bright light-blue eyes:1.2), (charming eye shape:1.2), (small 'X'-shaped black hairpins on the left side:1.3), (giant red ribbon tied behind the head:1.5), masterpiece, high quality,",
+    outfit: "a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top"
+  },
+  {
+    name: "미나리", file: "character-03.jpg",
+    appearance: "1girl, solo, white hair, long hair, (white cat ears:1.5), ( two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality,",
+    outfit: "black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers"
+  },
+  {
+    name: "론", file: "character-04.jpg",
+    appearance: "1boy, solo, mature male, (handsome pretty-boy:1.3), fair skin, (voluminous messy dark brown hair light brown bangs completely covering eyes:1.3), (eyes hidden behind bangs:1.3), (bloody red eyes:1.4), (wearing thin silver-rimmed rectangular glasses:1.5), (pair of small black demon horns on top of head: 1.3), (a thin black demon tail:1.3), (white adhesive bandage on left cheek: 1.2), two black hoop piercings on right earlobe, shy expression, masterpiece, high quality",
+    outfit: "white collared dress shirt, black slacks, white socks, polished black dress shoes"
+  },
+  {
+    name: "로니", file: "character-05.jpg",
+    appearance: "1boy, solo, mature boy, handsome pretty-boy demon, fair skin with faint cheek blush, (voluminous medium-brown hair with face-framing side locks and parted bangs:1.3), (red flower crown with green leaves on head:1.3), (thin black demon tail with arrow tip:1.3), black cross dangling earring on right ear, (sly white eyes:1.3),",
+    outfit: "fingerless black gloves, black-and-white raglan t-shirt layered over a crisp light grey collared dress shirt with collar peeking out, black ripped-knee jeans, white high-top sneakers,"
+  },
+  {
+    name: "소나타", file: "character-06.jpg", fallback: "character-07.jpg",
+    appearance: "1girl, solo, mature female, (handsome yet pretty female:1.3), (elf with long pointed ears:1.3), (messy layered wolf-cut medium-to-long hair with wispy flipped-out ends:1.4), (parted see-through bangs framing face:1.3), (bright light peach-orange hair:1.3), (sharp half-lidded eyes with muted dark red irises:1.3), (white adhesive bandage on right cheek:1.3), (long thin peach devil tail with heart-shaped tip:1.3), (cool and confident smirk:1.3), masterpiece, high quality",
+    outfit: "white collared dress shirt, black necktie, fitted black vest, tailored black slacks, polished black dress shoes"
+  },
+  {
+    name: "네마쨩", file: "character-07.jpg", fallback: "character-06.jpg",
+    appearance: "1girl, solo, mature female, slender, (ghost girl, nekomata:1.3), floating pale-blue ghostly wisps and glowing spirit orbs around, fair white skin, sleepy half-lidded red eyes, (single tiny cute fang peeking from mouth:1.3), light lavender-white hair, (high messy bun:1.3), (long side bangs framing face:1.2), (soft white cat ears:1.4), (fluffy white cat tails behind shoulders:1.3), (no legs, translucent wispy ectoplasm ghost tail fading into mist:1.4), masterpiece, high quality",
+    outfit: "(black off-shoulder mini dress with ruffled hem:1.3), (large white ruffled collar with white ribbon bow at neck:1.4), (heart-shaped chest cutout below collar:1.4), (black off-shoulder sleeves with wide white frilled cuffs:1.3), fluffy layered white tulle petticoat peeking out beneath hem, masterpiece, high quality,"
+  },
+  { name: "한", file: "character-08.jpg", appearance: "[한 외형 프롬프트를 입력하세요]", outfit: "[한 의상 프롬프트를 입력하세요]" },
+  { name: "렌", file: "character-09.jpg", appearance: "[렌 외형 프롬프트를 입력하세요]", outfit: "[렌 의상 프롬프트를 입력하세요]" },
+  { name: "나정욱", file: "character-10.jpg", appearance: "[나정욱 외형 프롬프트를 입력하세요]", outfit: "[나정욱 의상 프롬프트를 입력하세요]" },
+  { name: "민하린", file: "character-11.jpg", appearance: "[민하린 외형 프롬프트를 입력하세요]", outfit: "[민하린 의상 프롬프트를 입력하세요]" },
+  { name: "명지안", file: "character-12.jpg", appearance: "[명지안 외형 프롬프트를 입력하세요]", outfit: "[명지안 의상 프롬프트를 입력하세요]" },
+  { name: "아 숭", file: "character-13.jpg", appearance: "[아 숭 외형 프롬프트를 입력하세요]", outfit: "[아 숭 의상 프롬프트를 입력하세요]" },
+  { name: "세카하리 코네코", file: "character-14.jpg", appearance: "[세카하리 코네코 외형 프롬프트를 입력하세요]", outfit: "[세카하리 코네코 의상 프롬프트를 입력하세요]" },
+  { name: "핀", file: "character-15.jpg", appearance: "[핀 외형 프롬프트를 입력하세요]", outfit: "[핀 의상 프롬프트를 입력하세요]" }
+];
+
+/* 3. PAIR (COUPLE ARCHIVE) 데이터 */
+const PAIRS = [
+  {
+    a: "나정욱", b: "민하린", file: "pair-01.jpg",
+    narrative: "여기에 나정욱 × 민하린 페어의 짧은 서사를 작성하세요.",
+    appA: "[나정욱 외형 프롬프트를 입력하세요]",
+    appB: "[민하린 외형 프롬프트를 입력하세요]"
+  },
+  {
+    a: "한", b: "렌", file: "pair-02.jpg",
+    narrative: "여기에 한 × 렌 페어의 짧은 서사를 작성하세요.",
+    appA: "[한 외형 프롬프트를 입력하세요]",
+    appB: "[렌 외형 프롬프트를 입력하세요]"
+  },
+  {
+    a: "성하람", b: "서연화", file: "pair-03.jpg",
+    narrative: "여기에 성하람 × 서연화 페어의 짧은 서사를 작성하세요.",
+    appA: "[성하람 외형 프롬프트를 입력하세요]",
+    appB: "[서연화 외형 프롬프트를 입력하세요]"
+  }
+];
+
+/* 4. 지인 링크 (7명) */
+const FRIENDS = [
+  { name: "아히", handle: "@AHEE02_", url: "https://sinahee.github.io/AHI/", file: "friend-01.jpg" },
+  { name: "유한", handle: "@defined__be", url: "https://defined.luv3r.me/", file: "friend-02.JPG" },
+  { name: "허거덩", handle: "@ouoeeee0", url: "https://kyoon040300-lab.github.io/ouoeeee/", file: "friend-03.JPG" },
+  { name: "월영", handle: "@_wolyeong_", url: "https://wolyeong.luv3r.me/", file: "friend-04.jpg" },
+  { name: "누리", handle: "@kyy_pup", url: "https://kyypup.luv3r.me/", file: "friend-05.jpg" },
+  { name: "영일", handle: "@0x206f", url: "https://0x206f-archive.vercel.app", file: "friend-06.jpg" },
+  { name: "먐미", handle: "@deary0urcat", url: "https://myammi.luv3r.me/", file: "friend-07.jpg" }
+];
+
+/* 페이지 전환 로직 */
+const pages = Array.from(document.querySelectorAll('.page'));
+const dotsWrap = document.getElementById('dotsWrap');
+let curPage = 0;
+
+pages.forEach((_, idx) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (idx === 0 ? ' active' : '');
+  d.onclick = () => goPage(idx);
+  dotsWrap.appendChild(d);
+});
+
+function goPage(idx) {
+  curPage = Math.max(0, Math.min(pages.length - 1, idx));
+  pages.forEach((p, i) => p.classList.toggle('active', i === curPage));
+  Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === curPage));
+  document.getElementById('prevBtn').disabled = curPage === 0;
+  document.getElementById('nextBtn').disabled = curPage === pages.length - 1;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+goPage(0);
+
+/* MUSIC 렌더링 */
+const trackList = document.getElementById('trackList');
+TRACKS.forEach(t => {
+  const a = document.createElement('a');
+  a.className = 'track-card';
+  a.href = t.url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.innerHTML = `
+    <div class="track-left">
+      <div class="track-num">${t.num}</div>
+      <div class="track-info">
+        <div class="track-title">${t.title}</div>
+        <div class="track-artist">${t.artist}</div>
+      </div>
+    </div>
+    <span class="track-play">PLAY ↗</span>
+  `;
+  trackList.appendChild(a);
+});
+
+/* CHARACTERS 렌더링 */
+const charGrid = document.getElementById('charGrid');
+CHARACTERS.forEach((c, idx) => {
+  const card = document.createElement('div');
+  card.className = 'char-card';
+  card.innerHTML = `
+    <div class="char-thumb">
+      <span class="ph-text">${c.file}</span>
+      <img src="${IMG_BASE}${c.file}" alt="${c.name}" onerror="${c.fallback ? `this.src='${IMG_BASE}${c.fallback}';this.onerror=function(){this.style.display='none'};` : `this.style.display='none'`}">
+    </div>
+    <div class="char-name">${c.name}</div>
+  `;
+  card.onclick = () => openCharModal(idx);
+  charGrid.appendChild(card);
+});
+
+/* PAIR 렌더링 */
+let pairIdx = 0;
+function renderPair() {
+  const p = PAIRS[pairIdx];
+  document.getElementById('pairPh').textContent = `images/${p.file}`;
+  const img = document.getElementById('pairImg');
+  img.style.display = 'block';
+  img.src = `${IMG_BASE}${p.file}`;
+  document.getElementById('pairNames').innerHTML = `${p.a} <span>×</span> ${p.b}`;
+  document.getElementById('pairNarrative').textContent = p.narrative;
+}
+function movePair(dir) {
+  pairIdx = (pairIdx + dir + PAIRS.length) % PAIRS.length;
+  renderPair();
+}
+renderPair();
+
+/* 지인 링크 렌더링 */
+const friendGrid = document.getElementById('friendGrid');
+FRIENDS.forEach(f => {
+  const a = document.createElement('a');
+  a.className = 'friend-card';
+  a.href = f.url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.innerHTML = `
+    <span class="ph-text">${f.file}</span>
+    <img src="${IMG_BASE}${f.file}" alt="${f.name}" onerror="this.style.display='none'">
+    <div class="friend-blur-bar">
+      <div>
+        <div class="friend-name">${f.name}</div>
+        <div class="friend-handle">${f.handle}</div>
+      </div>
+      <span class="friend-arrow">↗</span>
+    </div>
+  `;
+  friendGrid.appendChild(a);
+});
+
+/* 프롬프트 복사 모달 */
+function openCharModal(idx) {
+  const c = CHARACTERS[idx];
+  document.getElementById('modalTitle').textContent = c.name;
+  const body = document.getElementById('modalBody');
+  body.innerHTML = '';
+  [
+    { label: 'APPEARANCE', text: c.appearance },
+    { label: 'OUTFIT', text: c.outfit }
+  ].forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'prompt-card';
+    card.style.marginBottom = '10px';
+    card.innerHTML = `
+      <div class="prompt-top"><span>${b.label}</span><button type="button" class="copy-btn">COPY</button></div>
+      <div class="prompt-body"></div>
+    `;
+    card.querySelector('.prompt-body').textContent = b.text;
+    card.querySelector('.copy-btn').onclick = function() { copyPrompt(this, b.text); };
+    body.appendChild(card);
+  });
+  document.getElementById('promptModal').classList.add('open');
+}
+
+function openPairModal() {
+  const p = PAIRS[pairIdx];
+  document.getElementById('modalTitle').textContent = `${p.a} × ${p.b}`;
+  const body = document.getElementById('modalBody');
+  body.innerHTML = '';
+  [
+    { label: `${p.a} — APPEARANCE`, text: p.appA },
+    { label: `${p.b} — APPEARANCE`, text: p.appB }
+  ].forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'prompt-card';
+    card.style.marginBottom = '10px';
+    card.innerHTML = `
+      <div class="prompt-top"><span>${b.label}</span><button type="button" class="copy-btn">COPY</button></div>
+      <div class="prompt-body"></div>
+    `;
+    card.querySelector('.prompt-body').textContent = b.text;
+    card.querySelector('.copy-btn').onclick = function() { copyPrompt(this, b.text); };
+    body.appendChild(card);
+  });
+  document.getElementById('promptModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('promptModal').classList.remove('open');
+}
+
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'COPIED!';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  });
+}
 </script>
 </body>
 </html>
