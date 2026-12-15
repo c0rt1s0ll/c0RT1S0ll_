@@ -63,6 +63,7 @@
     min-height: calc(100dvh - 42px);
     display: flex; flex-direction: column;
   }
+  .app-wrap.cover-mode { padding-bottom: 20px; }
   .page { display: none; flex-direction: column; gap: 16px; animation: fadeIn 0.2s ease; }
   .page.active { display: flex; flex: 1; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -246,12 +247,13 @@
   .friend-handle { font-size: 10px; color: rgba(255, 255, 255, 0.72); margin-top: 1px; }
   .friend-arrow { color: #ff7b89; font-size: 13px; font-weight: 800; }
 
-  /* 하단 고정 내비게이션 (← BACK / 페이지 점 / NEXT →) */
+  /* 하단 고정 내비게이션 (표지에서는 숨김) */
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     background: rgba(16, 17, 15, 0.92); backdrop-filter: blur(8px);
     border-top: 1px solid var(--line);
   }
+  .bottom-nav.hidden { display: none; }
   .bottom-inner {
     max-width: 520px; margin: 0 auto; padding: 12px 18px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -319,7 +321,7 @@
   <span class="sys-right"><span class="sys-dot"></span>SYSTEM ONLINE</span>
 </header>
 
-<main class="app-wrap">
+<main class="app-wrap cover-mode" id="appWrap">
   <!-- 1페이지: 파일(폴더) 모양 표지 -->
   <section class="page active" data-page="0">
     <div class="folder-wrap">
@@ -444,8 +446,8 @@
   </section>
 </main>
 
-<!-- 하단 고정 네비게이션 -->
-<nav class="bottom-nav">
+<!-- 하단 고정 네비게이션 (표지에서는 숨김) -->
+<nav class="bottom-nav hidden" id="bottomNav">
   <div class="bottom-inner">
     <button type="button" class="nav-btn" id="prevBtn" onclick="goPage(curPage - 1)">← BACK</button>
     <div class="dots" id="dotsWrap"></div>
@@ -586,6 +588,8 @@ const FRIENDS = [
 /* 페이지 전환 로직 */
 const pages = Array.from(document.querySelectorAll('.page'));
 const dotsWrap = document.getElementById('dotsWrap');
+const bottomNav = document.getElementById('bottomNav');
+const appWrap = document.getElementById('appWrap');
 let curPage = 0;
 
 pages.forEach((_, idx) => {
@@ -599,6 +603,11 @@ function goPage(idx) {
   curPage = Math.max(0, Math.min(pages.length - 1, idx));
   pages.forEach((p, i) => p.classList.toggle('active', i === curPage));
   Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === curPage));
+
+  const isCover = curPage === 0;
+  bottomNav.classList.toggle('hidden', isCover);
+  appWrap.classList.toggle('cover-mode', isCover);
+
   document.getElementById('prevBtn').disabled = curPage === 0;
   document.getElementById('nextBtn').disabled = curPage === pages.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
