@@ -223,20 +223,58 @@
   .track-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .track-play { font: 700 11px var(--mono); color: var(--green); flex-shrink: 0; }
 
-  /* 4페이지: CHARACTERS (3열 그리드) */
-  .char-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  /* 4페이지: CHARACTERS (3:5 비율 + 하단 블러 이름 오버레이) */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
   .char-card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-    padding: 7px 7px 9px; display: flex; flex-direction: column; gap: 7px; cursor: pointer;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 5;
+    border-radius: 14px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
     transition: transform 0.18s ease, border-color 0.2s ease;
   }
-  .char-card:active { transform: scale(0.95); border-color: var(--green); }
-  .char-thumb {
-    position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px;
-    background: var(--panel-2); overflow: hidden; display: grid; place-items: center;
+  .char-card:active {
+    transform: scale(0.96);
+    border-color: var(--green);
   }
-  .char-thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
-  .char-name { font-size: 12.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .char-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+  }
+  .char-blur-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 16px 6px 8px;
+    background: linear-gradient(180deg, rgba(16, 17, 15, 0) 0%, rgba(16, 17, 15, 0.55) 45%, rgba(16, 17, 15, 0.9) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    text-align: center;
+  }
+  .char-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  }
 
   /* 5페이지: PAIR (COUPLE ARCHIVE) */
   .pair-card {
@@ -627,7 +665,7 @@
     <div class="track-list" id="trackList"></div>
   </section>
 
-  <!-- 4페이지: CHARACTERS (3열 그리드) -->
+  <!-- 4페이지: CHARACTERS (3:5 세로 카드 + 하단 블러 이름) -->
   <section class="page" data-page="3">
     <div class="head-row">
       <div>
@@ -929,17 +967,17 @@ TRACKS.forEach(t => {
   trackList.appendChild(a);
 });
 
-/* CHARACTERS 렌더링 */
+/* CHARACTERS 렌더링 (3:5 비율 + 하단 블러 오버레이) */
 const charGrid = document.getElementById('charGrid');
 CHARACTERS.forEach((c, idx) => {
   const card = document.createElement('div');
   card.className = 'char-card';
   card.innerHTML = `
-    <div class="char-thumb">
-      <span class="ph-text">${c.file}</span>
-      <img src="${IMG_BASE}${c.file}" alt="${c.name}" onerror="${c.fallback ? `this.src='${IMG_BASE}${c.fallback}';this.onerror=function(){this.style.display='none'};` : `this.style.display='none'`}">
+    <span class="ph-text">${c.file}</span>
+    <img src="${IMG_BASE}${c.file}" alt="${c.name}" onerror="${c.fallback ? `this.src='${IMG_BASE}${c.fallback}';this.onerror=function(){this.style.display='none'};` : `this.style.display='none'`}">
+    <div class="char-blur-bar">
+      <div class="char-name">${c.name}</div>
     </div>
-    <div class="char-name">${c.name}</div>
   `;
   card.onclick = () => openCharModal(idx);
   charGrid.appendChild(card);
