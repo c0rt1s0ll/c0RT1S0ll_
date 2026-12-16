@@ -166,18 +166,39 @@
   /* 2페이지: PROFILE */
   .profile-card {
     background: var(--panel); border: 1px solid var(--line);
-    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px;
   }
-  .profile-top { display: flex; align-items: center; gap: 14px; }
+  .profile-top { display: flex; align-items: stretch; gap: 14px; }
   .profile-img-wrap {
-    width: 84px; height: 84px; border-radius: 14px; overflow: hidden;
+    width: 104px; min-height: 104px; border-radius: 14px; overflow: hidden;
     background: var(--panel-2); border: 1px solid var(--line); flex-shrink: 0;
     position: relative; display: grid; place-items: center;
   }
   .profile-img-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
   .ph-text { position: absolute; font: 9px var(--mono); color: rgba(255,255,255,0.28); text-align: center; padding: 4px; z-index: 1; }
-  .profile-name { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
-  .profile-id { font: 12px var(--mono); color: var(--green); }
+  .profile-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .profile-name { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.2; }
+  .conn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .conn-item {
+    background: #121412; border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 11px; text-decoration: none; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: border-color 0.2s ease, transform 0.18s ease;
+  }
+  .conn-item:active { transform: scale(0.98); border-color: var(--green); }
+  .conn-item span:first-child { font: 700 9.5px var(--mono); color: var(--muted); letter-spacing: 0.06em; }
+  .conn-item span:last-child { font: 700 12px var(--mono); color: var(--green); }
   .info-block {
     background: #121412; border: 1px solid var(--line);
     border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
@@ -191,16 +212,6 @@
     white-space: pre-line;
     word-break: keep-all;
   }
-  .conn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .conn-item {
-    background: #121412; border: 1px solid var(--line); border-radius: 12px;
-    padding: 11px 12px; text-decoration: none; color: var(--text);
-    display: flex; flex-direction: column; gap: 3px;
-    transition: border-color 0.2s ease, transform 0.18s ease;
-  }
-  .conn-item:active { transform: scale(0.97); border-color: var(--green); }
-  .conn-item span:first-child { font: 700 10px var(--mono); color: var(--muted); }
-  .conn-item span:last-child { font: 700 13px var(--mono); color: var(--green); }
 
   /* 3페이지: MUSIC */
   .track-list { display: flex; flex-direction: column; gap: 10px; }
@@ -310,7 +321,7 @@
   }
   .pair-nav-btn:active { border-color: var(--green); color: var(--green); }
 
-  /* 6페이지: 지인 링크 (하단 블러 높이 축소) */
+  /* 6페이지: 지인 링크 */
   .friend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .friend-card {
     position: relative; aspect-ratio: 1 / 1.08; border-radius: 18px;
@@ -605,18 +616,27 @@
   <!-- 2페이지: PROFILE -->
   <section class="page" data-page="1">
     <div>
-      <p class="eyebrow">01 / PERSONAL DOSSIER</p>
+      <p class="eyebrow">PERSONAL DOSSIER</p>
       <h2 class="page-title">PERSONAL <span>FILE</span></h2>
     </div>
     <div class="profile-card">
       <div class="profile-top">
         <div class="profile-img-wrap">
           <span class="ph-text">images/profile.jpg</span>
-          <img src="https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/profile.jpg" alt="Cortisol" onerror="this.src='https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/main-character.jpg';this.onerror=null;">
+          <img id="profileImg" alt="코르티솔">
         </div>
-        <div>
-          <h3 class="profile-name">코르티솔 Cortisol</h3>
-          <div class="profile-id">@cortisoll // FILE 010</div>
+        <div class="profile-side">
+          <h3 class="profile-name">코르티솔</h3>
+          <div class="conn-stack">
+            <a class="conn-item" href="https://x.com/c0rt1s0ll?s=11" target="_blank" rel="noopener noreferrer">
+              <span>X (TWITTER)</span>
+              <span>@cortisoll ↗</span>
+            </a>
+            <a class="conn-item" href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">
+              <span>DISCORD</span>
+              <span>cort1sOll ↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -626,6 +646,7 @@
 — 편하게 티솔이라고 부르셔도 됩니다😇
 — 짤뽑과 솜넣을 좋아하고, 소통과 교류를 사랑합니다❤️</p>
       </div>
+
       <div class="info-block">
         <span class="info-label">PERSONALITY</span>
         <p class="info-desc">— 사람을 좋아하고, 내 사람들에게 늘 진심이며 오래 이어가고 싶어합니다.
@@ -637,18 +658,6 @@
         <p class="info-desc">— 웬만한 트친분들을 모두 다 사랑합니다&lt;3
 — 먼저 다가와주시는 분들에게 늘 준비되어 있습니다.
 — 웬만한 장르를 잘 받아먹습니다. 포용력이 넓은 편입니다!</p>
-      </div>
-
-      <div class="info-label" style="margin-top:2px">CONNECTION</div>
-      <div class="conn-grid">
-        <a class="conn-item" href="https://x.com/c0rt1s0ll?s=11" target="_blank" rel="noopener noreferrer">
-          <span>X (TWITTER)</span>
-          <span>@cortisoll ↗</span>
-        </a>
-        <a class="conn-item" href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">
-          <span>DISCORD</span>
-          <span>cort1sOll ↗</span>
-        </a>
       </div>
     </div>
   </section>
@@ -686,7 +695,7 @@
     <div class="pair-card">
       <div class="pair-media" onclick="openPairModal()">
         <span class="ph-text" id="pairPh">images/pair-01.jpg</span>
-        <img id="pairImg" src="" alt="Pair" onerror="this.style.display='none'">
+        <img id="pairImg" src="" alt="Pair">
         <button type="button" class="pair-tap-btn">Tap for appearance prompts</button>
       </div>
       <div class="pair-names" id="pairNames">나정욱 <span>×</span> 민하린</div>
@@ -736,7 +745,7 @@
     <div class="toc-banner-card">
       <div class="toc-banner-frame">
         <span class="ph-text">images/menu-banner.jpg (16:9)</span>
-        <img src="https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/menu-banner.jpg" alt="Menu Banner" onerror="this.style.display='none'">
+        <img id="menuBannerImg" alt="Menu Banner">
       </div>
     </div>
   </div>
@@ -756,6 +765,33 @@
 
 <script>
 const IMG_BASE = 'https://raw.githubusercontent.com/c0rt1s0ll/c0RT1S0ll_/main/images/';
+
+/* 확장자(.jpg / .png / .PNG / .JPG) 자동 탐색 로더 */
+function setSmartImg(imgEl, primaryFile, fallbackFile) {
+  const buildCandidates = (fn) => {
+    if (!fn) return [];
+    const base = fn.replace(/\.[^.]+$/, '');
+    const list = [fn, `${base}.jpg`, `${base}.png`, `${base}.PNG`, `${base}.JPG`];
+    return [...new Set(list)];
+  };
+  const candidates = [...buildCandidates(primaryFile), ...buildCandidates(fallbackFile)];
+  let i = 0;
+  imgEl.style.display = 'block';
+  imgEl.onerror = () => {
+    i++;
+    if (i < candidates.length) {
+      imgEl.src = IMG_BASE + candidates[i];
+    } else {
+      imgEl.style.display = 'none';
+    }
+  };
+  if (candidates.length > 0) {
+    imgEl.src = IMG_BASE + candidates[0];
+  }
+}
+
+setSmartImg(document.getElementById('profileImg'), 'profile.jpg', 'main-character.jpg');
+setSmartImg(document.getElementById('menuBannerImg'), 'menu-banner.jpg');
 
 /* 클릭/터치 시 별 폭죽 연출 */
 document.addEventListener('pointerdown', (e) => {
@@ -974,11 +1010,12 @@ CHARACTERS.forEach((c, idx) => {
   card.className = 'char-card';
   card.innerHTML = `
     <span class="ph-text">${c.file}</span>
-    <img src="${IMG_BASE}${c.file}" alt="${c.name}" onerror="${c.fallback ? `this.src='${IMG_BASE}${c.fallback}';this.onerror=function(){this.style.display='none'};` : `this.style.display='none'`}">
+    <img alt="${c.name}">
     <div class="char-blur-bar">
       <div class="char-name">${c.name}</div>
     </div>
   `;
+  setSmartImg(card.querySelector('img'), c.file, c.fallback);
   card.onclick = () => openCharModal(idx);
   charGrid.appendChild(card);
 });
@@ -988,9 +1025,7 @@ let pairIdx = 0;
 function renderPair() {
   const p = PAIRS[pairIdx];
   document.getElementById('pairPh').textContent = `images/${p.file}`;
-  const img = document.getElementById('pairImg');
-  img.style.display = 'block';
-  img.src = `${IMG_BASE}${p.file}`;
+  setSmartImg(document.getElementById('pairImg'), p.file);
   document.getElementById('pairNames').innerHTML = `${p.a} <span>×</span> ${p.b}`;
   document.getElementById('pairNarrative').textContent = p.narrative;
 }
@@ -1010,7 +1045,7 @@ FRIENDS.forEach(f => {
   a.rel = 'noopener noreferrer';
   a.innerHTML = `
     <span class="ph-text">${f.file}</span>
-    <img src="${IMG_BASE}${f.file}" alt="${f.name}" onerror="this.style.display='none'">
+    <img alt="${f.name}">
     <div class="friend-blur-bar">
       <div>
         <div class="friend-name">${f.name}</div>
@@ -1019,6 +1054,7 @@ FRIENDS.forEach(f => {
       <span class="friend-arrow">↗</span>
     </div>
   `;
+  setSmartImg(a.querySelector('img'), f.file);
   friendGrid.appendChild(a);
 });
 
