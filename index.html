@@ -630,7 +630,7 @@
           <div class="conn-stack">
             <a class="conn-item" href="https://x.com/c0rt1s0ll?s=11" target="_blank" rel="noopener noreferrer">
               <span>X (TWITTER)</span>
-              <span>@cortisoll ↗</span>
+              <span>@c0rt1s0ll ↗</span>
             </a>
             <a class="conn-item" href="https://www.discord.com/users/1572646077356576900" target="_blank" rel="noopener noreferrer">
               <span>DISCORD</span>
@@ -669,7 +669,7 @@
         <p class="eyebrow">PLAYLIST // YOUTUBE</p>
         <h2 class="page-title">MUSIC</h2>
       </div>
-      <span class="pill-badge">Tap to play</span>
+      <span class="pill-badge">22 TRACKS</span>
     </div>
     <div class="track-list" id="trackList"></div>
   </section>
@@ -717,7 +717,7 @@
         <p class="eyebrow">CONNECTED ARCHIVES</p>
         <h2 class="page-title">JOYERO</h2>
       </div>
-      <span class="pill-badge">7 LINKS</span>
+      <span class="pill-badge">11 LINKS</span>
     </div>
     <div class="friend-grid" id="friendGrid"></div>
   </section>
@@ -819,13 +819,30 @@ document.addEventListener('pointerdown', (e) => {
   }
 });
 
-/* 1. MUSIC 데이터 */
+/* 1. MUSIC 데이터 (22곡) */
 const TRACKS = [
-  { num: "01", title: "TRACK 01 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
-  { num: "02", title: "TRACK 02 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
-  { num: "03", title: "TRACK 03 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
-  { num: "04", title: "TRACK 04 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" },
-  { num: "05", title: "TRACK 05 — 곡 제목을 입력하세요", artist: "Artist Name", url: "https://www.youtube.com" }
+  { num: "01", title: "ACAI", artist: "CORTIS", url: "https://www.youtube.com/watch?v=nCElUD0jvgo" },
+  { num: "02", title: "Angel Bite", artist: "TXT", url: "https://www.youtube.com/watch?v=M9G4guYg-i8" },
+  { num: "03", title: "BAE BAE", artist: "BIGBANG", url: "https://www.youtube.com/watch?v=TKD03uPVD-Q" },
+  { num: "04", title: "Bananas", artist: "LNGSHOT", url: "https://www.youtube.com/watch?v=xWNIrOTJ6VA" },
+  { num: "05", title: "Blue Lips", artist: "CORTIS", url: "https://www.youtube.com/watch?v=hOIY3OhvD94" },
+  { num: "06", title: "Boo Thang", artist: "WOOJIN of LNGSHOT", url: "https://www.youtube.com/watch?v=sT26L3VK9PI" },
+  { num: "07", title: "Breakfast in Bed", artist: "chandol", url: "https://www.youtube.com/watch?v=0PQEe6Bjt10" },
+  { num: "08", title: "Bunny Girl", artist: "AKASAKI", url: "https://www.youtube.com/watch?v=RCltAg_iK0E" },
+  { num: "09", title: "GIRLFRIEND", artist: "BIGBANG", url: "https://www.youtube.com/watch?v=LNIQ57mxvGA" },
+  { num: "10", title: "HOT", artist: "LE SSERAFIM", url: "https://www.youtube.com/watch?v=r9AEGPB6qIU" },
+  { num: "11", title: "Luther", artist: "Kendrick Lamar, SZA", url: "https://www.youtube.com/watch?v=sNY_2TEmzho" },
+  { num: "12", title: "Migraine", artist: "BoyWithUke", url: "https://www.youtube.com/watch?v=tIxLU8WUK1Y" },
+  { num: "13", title: "Pop", artist: "ILLIT", url: "https://www.youtube.com/watch?v=M2Tb2kjzzxo" },
+  { num: "14", title: "Raise", artist: "Chilli Beans.", url: "https://www.youtube.com/watch?v=RVx9KmrMiRM" },
+  { num: "15", title: "Sleeping Beauty", artist: "End of the World, Epik High", url: "https://www.youtube.com/watch?v=HKb-mIky31o" },
+  { num: "16", title: "Stan", artist: "Eminem, Dido", url: "https://www.youtube.com/watch?v=gOMhN-hfMtY" },
+  { num: "17", title: "TOGE", artist: "AKASAKI", url: "https://www.youtube.com/watch?v=Z7ICL1ZREnU" },
+  { num: "18", title: "Tonight", artist: "BIGBANG", url: "https://www.youtube.com/watch?v=8d5QEWdHchk" },
+  { num: "19", title: "What's the Rush?", artist: "chandol", url: "https://www.youtube.com/watch?v=rMd7kpLWQME" },
+  { num: "20", title: "막을 올리며 (Encore)", artist: "Epik High", url: "https://www.youtube.com/watch?v=ksygC-2_7Hs" },
+  { num: "21", title: "사직서 (Daydream)", artist: "Epik High", url: "https://www.youtube.com/watch?v=6t6_rptFBlo" },
+  { num: "22", title: "평화의 날 (Peace Day)", artist: "Epik High", url: "https://www.youtube.com/watch?v=xOALAXrPr6E" }
 ];
 
 /* 2. CHARACTERS 데이터 */
@@ -925,7 +942,7 @@ const PAIRS = [
   }
 ];
 
-/* 4. 지인 링크 (7명) */
+/* 4. 지인 링크 (11명) */
 const FRIENDS = [
   { name: "아히", handle: "@AHEE02_", url: "https://sinahee.github.io/AHI/", file: "friend-01.jpg" },
   { name: "유한", handle: "@defined__be", url: "https://defined.luv3r.me/", file: "friend-02.JPG" },
@@ -933,7 +950,11 @@ const FRIENDS = [
   { name: "월영", handle: "@_wolyeong_", url: "https://wolyeong.luv3r.me/", file: "friend-04.jpg" },
   { name: "누리", handle: "@kyy_pup", url: "https://kyypup.luv3r.me/", file: "friend-05.jpg" },
   { name: "영일", handle: "@0x206f", url: "https://0x206f-archive.vercel.app", file: "friend-06.jpg" },
-  { name: "먐미", handle: "@deary0urcat", url: "https://myammi.luv3r.me/", file: "friend-07.jpg" }
+  { name: "먐미", handle: "@deary0urcat", url: "https://myammi.luv3r.me/", file: "friend-07.jpg" },
+  { name: "리원", handle: "@only_one0809", url: "https://leewon08-hue.github.io/prompt-archive/", file: "friend-08.jpg" },
+  { name: "맛탕", handle: "@T__T4NG", url: "https://t__tang.luv3r.me", file: "friend-09.jpg" },
+  { name: "유나", handle: "@iolbstu", url: "https://yuna222.naru.pub/desktop/", file: "friend-10.jpg" },
+  { name: "𖠌", handle: "@aelien_exe", url: "https://aelien-exe.luv3r.me", file: "friend-11.jpg" }
 ];
 
 /* 페이지 전환 로직 */
