@@ -313,15 +313,26 @@
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
   }
 
-  /* 5페이지: PAIR (COUPLE ARCHIVE) */
+  /* 5페이지: PAIR (COUPLE ARCHIVE — 직사각형 카드 세로 배치) */
+  .pair-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
   .pair-card {
     background: var(--panel); border: 1px solid var(--line);
-    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 13px;
+    border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    transition: border-color 0.2s ease;
   }
   .pair-media {
     position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px;
     background: var(--panel-2); border: 1px solid var(--line); overflow: hidden;
     display: grid; place-items: center; cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease;
+  }
+  .pair-media:active {
+    transform: scale(0.985);
+    border-color: var(--green);
   }
   .pair-media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
   .pair-tap-btn {
@@ -334,7 +345,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    padding-bottom: 2px;
   }
   .pair-names { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
   .pair-names span { color: var(--pink); margin: 0 6px; }
@@ -348,14 +360,6 @@
     letter-spacing: -0.01em;
   }
   .pair-tagline.hidden { display: none; }
-  .pair-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pair-nav-btn {
-    padding: 12px; border-radius: 12px; background: var(--panel-2);
-    border: 1px solid var(--line); color: var(--text);
-    font: 700 12px var(--mono); cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .pair-nav-btn:active { border-color: var(--green); color: var(--green); }
 
   /* 6페이지: 지인 링크 */
   .friend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -726,27 +730,16 @@
     <div class="char-grid" id="charGrid"></div>
   </section>
 
-  <!-- 5페이지: PAIR (COUPLE ARCHIVE) -->
+  <!-- 5페이지: PAIR (COUPLE ARCHIVE — 직사각형 카드 리스트) -->
   <section class="page" data-page="4">
-    <div>
-      <p class="eyebrow">COUPLE ARCHIVE</p>
-      <h2 class="page-title">PAIR</h2>
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">COUPLE ARCHIVE</p>
+        <h2 class="page-title">PAIR</h2>
+      </div>
+      <span class="pill-badge" id="pairCountBadge">4 PAIRS</span>
     </div>
-    <div class="pair-card">
-      <div class="pair-media" onclick="openPairModal()">
-        <span class="ph-text" id="pairPh">images/pair-01.jpg</span>
-        <img id="pairImg" src="" alt="Pair">
-        <button type="button" class="pair-tap-btn">Tap for appearance prompts</button>
-      </div>
-      <div class="pair-head-meta">
-        <div class="pair-names" id="pairNames">나정욱 <span>×</span> 민하린</div>
-        <p class="pair-tagline hidden" id="pairTagline"></p>
-      </div>
-      <div class="pair-nav">
-        <button type="button" class="pair-nav-btn" onclick="movePair(-1)">&lt; PREV</button>
-        <button type="button" class="pair-nav-btn" onclick="movePair(1)">NEXT &gt;</button>
-      </div>
-    </div>
+    <div class="pair-list" id="pairList"></div>
   </section>
 
   <!-- 6페이지: 지인 링크 (JOYERO) -->
@@ -1138,27 +1131,29 @@ function filterCharacters(filter) {
 
 renderCharacters('all');
 
-/* PAIR 렌더링 */
-let pairIdx = 0;
-function renderPair() {
-  const p = PAIRS[pairIdx];
-  document.getElementById('pairPh').textContent = `images/${p.file}`;
-  setSmartImg(document.getElementById('pairImg'), p.file);
-  document.getElementById('pairNames').innerHTML = `${p.a} <span>×</span> ${p.b}`;
-  const taglineEl = document.getElementById('pairTagline');
-  if (p.tagline) {
-    taglineEl.textContent = p.tagline;
-    taglineEl.classList.remove('hidden');
-  } else {
-    taglineEl.textContent = '';
-    taglineEl.classList.add('hidden');
-  }
-}
-function movePair(dir) {
-  pairIdx = (pairIdx + dir + PAIRS.length) % PAIRS.length;
-  renderPair();
-}
-renderPair();
+/* PAIR 렌더링 (직사각형 카드 세로 배치) */
+const pairList = document.getElementById('pairList');
+const pairCountBadge = document.getElementById('pairCountBadge');
+pairCountBadge.textContent = `${PAIRS.length} PAIRS`;
+
+PAIRS.forEach((p, idx) => {
+  const card = document.createElement('div');
+  card.className = 'pair-card';
+  card.innerHTML = `
+    <div class="pair-media">
+      <span class="ph-text">images/${p.file}</span>
+      <img alt="${p.a} × ${p.b}">
+      <button type="button" class="pair-tap-btn">Tap for appearance prompts</button>
+    </div>
+    <div class="pair-head-meta">
+      <div class="pair-names">${p.a} <span>×</span> ${p.b}</div>
+      ${p.tagline ? `<p class="pair-tagline">${p.tagline}</p>` : ''}
+    </div>
+  `;
+  setSmartImg(card.querySelector('img'), p.file);
+  card.querySelector('.pair-media').onclick = () => openPairModal(idx);
+  pairList.appendChild(card);
+});
 
 /* 지인 링크 렌더링 */
 const friendGrid = document.getElementById('friendGrid');
@@ -1207,8 +1202,8 @@ function openCharModal(idx) {
   document.getElementById('promptModal').classList.add('open');
 }
 
-function openPairModal() {
-  const p = PAIRS[pairIdx];
+function openPairModal(idx) {
+  const p = PAIRS[idx];
   document.getElementById('modalTitle').textContent = `${p.a} × ${p.b}`;
   const body = document.getElementById('modalBody');
   body.innerHTML = '';
