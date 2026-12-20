@@ -330,14 +330,24 @@
     border: 1px solid var(--line); border-radius: 999px;
     padding: 6px 12px; font: 600 10.5px var(--mono); cursor: pointer;
   }
+  .pair-head-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
   .pair-names { text-align: center; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
   .pair-names span { color: var(--pink); margin: 0 6px; }
-  .narrative-box {
-    background: #121412; border: 1px solid var(--line); border-radius: 12px;
-    padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;
+  .pair-tagline {
+    margin: 0;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--muted);
+    letter-spacing: -0.01em;
   }
-  .narrative-label { font: 700 10.5px var(--mono); color: var(--pink); letter-spacing: 0.08em; }
-  .narrative-text { font-size: 13px; line-height: 1.6; color: rgba(242, 240, 236, 0.85); margin: 0; white-space: pre-wrap; }
+  .pair-tagline.hidden { display: none; }
   .pair-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pair-nav-btn {
     padding: 12px; border-radius: 12px; background: var(--panel-2);
@@ -728,10 +738,9 @@
         <img id="pairImg" src="" alt="Pair">
         <button type="button" class="pair-tap-btn">Tap for appearance prompts</button>
       </div>
-      <div class="pair-names" id="pairNames">나정욱 <span>×</span> 민하린</div>
-      <div class="narrative-box">
-        <span class="narrative-label">NARRATIVE // 서사</span>
-        <p class="narrative-text" id="pairNarrative"></p>
+      <div class="pair-head-meta">
+        <div class="pair-names" id="pairNames">나정욱 <span>×</span> 민하린</div>
+        <p class="pair-tagline hidden" id="pairTagline"></p>
       </div>
       <div class="pair-nav">
         <button type="button" class="pair-nav-btn" onclick="movePair(-1)">&lt; PREV</button>
@@ -963,21 +972,27 @@ const CHARACTERS = [
 const PAIRS = [
   {
     a: "나정욱", b: "민하린", file: "pair-01.jpg",
-    narrative: "여기에 나정욱 × 민하린 페어의 짧은 서사를 작성하세요.",
+    tagline: "",
     appA: "1man, solo, mature male, (handsome sharp-featured male:1.3), (messy textured dark brown hair with layered bangs covering eyebrows and upper eyes:1.3), (medium-length wolf-cut hair with wispy mullet ends at nape:1.2), (narrow half-lidded muted grey-blue eyes with reddish lower-lid shading:1.3), pale skin with soft cheek blush, (silver double hoop earrings on both earlobes:1.3), (plump parted lips with a prominent silver vertical labret ring piercing on center lower lip:1.5), sharp jawline, relaxed smirk, masterpiece, high quality",
     appB: "1girl, solo, mature female, slender, fair porcelain skin, (long straight-to-loosely-wavy dark olive-black hair flowing past waist with soft face-framing side layers:1.3), (airy wispy see-through front bangs resting at eyebrows:1.3), (large round bright olive-brown eyes with clear highlights and distinct upper and lower eyelashes:1.4), gentle puppy-like eye shape, (soft peach-coral blush swept across cheeks and nose bridge with subtle reddish under-eye blush:1.3), (soft puffy under-eye aegyo-sal:1.3), plump glossy peach-tinted lips, masterpiece, high quality"
   },
   {
     a: "한", b: "렌", file: "pair-02.jpg",
-    narrative: "여기에 한 × 렌 페어의 짧은 서사를 작성하세요.",
+    tagline: "",
     appA: "1man, solo, mature male, (muted periwinkle-purple slate-violet hair with spiky wolf-cut mullet layers flaring out at the neck:1.4), (wispy parted bangs lightly grazing above the eyes, eyes clearly visible:1.4), (short messy side ponytail tied low on the left side with a bright red tassel ribbon:1.5), (pair of fluffy periwinkle-purple wolf ears with white inner fur clearly separated on top of head:1.5), (large bushy periwinkle-purple wolf tail with white tip curving up behind both sides:1.4), (white kitsune fox mask with red markings tied tilted on the upper-right temple with a red cord, separate from wolf ears:1.5), sharp yet cute pastel-lavender eyes, (thin vertical reddish scar crossing straight down over the left eye onto the upper cheek:1.5), masterpiece, high quality",
     appB: "1boy, solo, mature male, slender, very fair porcelain white skin, (ash-white hair with messy center-parted long wispy permed bangs curtain-framing the forehead and eyes:1.4), (short messy topknot bun tied high on the back-left of head, adorned with pastel-purple hairpins kanzashi sticks and a pale icy-blue snowflake hair ornament:1.5), (white kitsune fox mask with red eye markings and red cord tied on the upper-right side of head:1.5), (sharp narrow dark-crimson eyes with fierce foxy gaze:1.4), (three black whisker-like face paint stripes on each cheek:1.4), (single rectangular black-and-gold dangling earring on right earlobe:1.3), masterpiece, high quality"
   },
   {
     a: "성하람", b: "서연화", file: "pair-03.jpg",
-    narrative: "여기에 성하람 × 서연화 페어의 짧은 서사를 작성하세요.",
+    tagline: "",
     appA: "[성하람 외형 프롬프트를 입력하세요]",
     appB: "[서연화 외형 프롬프트를 입력하세요]"
+  },
+  {
+    a: "윤사현", b: "담율", file: "pair-04.jpg",
+    tagline: "검사의 맹독이 통하지 않는 유일한 변호사",
+    appA: "1woman, mature female, cape cobra therianthrope, slender silhouette, beautiful face, pale skin, (honey brown chin-length bob, clean center part, smooth hair slightly tucked behind ears:1.4), (fully exposed forehead, long parted side strands framing cheeks and curving inward at jawline:1.4), (subtle light golden inner highlights near lower ears:1.2), (long narrow almond-shaped dark eyes, subtly upturned corners, round pupils:1.4), composed half-lidded gaze, defined lips, (subtle pale golden fine scales on backs of hands, faint golden sheen:1.3), subtle cobra hood markings, high quality, masterpiece",
+    appB: "1girl, solo, long charcoal gray hair, straight hair, fluffy hair, voluminous hair, very short bangs, uneven short fringe, choppy bangs, visible eyebrows, partially exposed forehead, symmetrical white hair streaks, white side locks, white face-framing hair, cute face, refined face shape, slender face, tapered jawline, fair skin, smooth skin, pink cheeks, small nose, small mouth, golden yellow eyes, bright golden irises, sharp eyes, upturned eyes, defined eye corners, intense gaze, large expressive eyes, soft rounded eyebrows, gently curved eyebrows, smooth eyebrow shape, slightly arched eyebrows, neatly shaped eyebrows, small gray animal ears, rounded ears, dark inner ears, furry hair accessories, short thick tail, rounded tail tip, dark gray tail, soft fluffy fur, white marking near tail base"
   }
 ];
 
@@ -1041,7 +1056,7 @@ const TOC_ITEMS = [
   { idx: 1, en: "PERSONAL FILE", ko: "프로필 · 소개" },
   { idx: 2, en: "MUSIC", ko: "추천 플레이리스트" },
   { idx: 3, en: "CHARACTERS", ko: "자캐 · 프롬프트" },
-  { idx: 4, en: "PAIR", ko: "페어 · 커플 서사" },
+  { idx: 4, en: "PAIR", ko: "페어 · 커플 아카이브" },
   { idx: 5, en: "JOYERO", ko: "트친 · 지인 링크" }
 ];
 
@@ -1130,7 +1145,14 @@ function renderPair() {
   document.getElementById('pairPh').textContent = `images/${p.file}`;
   setSmartImg(document.getElementById('pairImg'), p.file);
   document.getElementById('pairNames').innerHTML = `${p.a} <span>×</span> ${p.b}`;
-  document.getElementById('pairNarrative').textContent = p.narrative;
+  const taglineEl = document.getElementById('pairTagline');
+  if (p.tagline) {
+    taglineEl.textContent = p.tagline;
+    taglineEl.classList.remove('hidden');
+  } else {
+    taglineEl.textContent = '';
+    taglineEl.classList.add('hidden');
+  }
 }
 function movePair(dir) {
   pairIdx = (pairIdx + dir + PAIRS.length) % PAIRS.length;
