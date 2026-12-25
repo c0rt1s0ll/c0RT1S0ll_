@@ -401,10 +401,10 @@
   }
   .pair-tagline.hidden { display: none; }
 
-  /* 6페이지: 지인 링크 (MY LUV — 3칸 배치) */
+  /* 6페이지: 지인 링크 (MY LUV — 3칸 배치, 3:4 비율) */
   .friend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .friend-card {
-    position: relative; aspect-ratio: 1 / 1.08; border-radius: 14px;
+    position: relative; aspect-ratio: 3 / 4; border-radius: 14px;
     background: var(--panel-2); border: 1px solid var(--line);
     overflow: hidden; text-decoration: none; display: grid; place-items: center;
     transition: transform 0.18s ease;
