@@ -401,6 +401,37 @@
   }
   .pair-tagline.hidden { display: none; }
 
+  /* 6페이지: 지인 링크 (MY LUV — 3칸 배치) */
+  .friend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .friend-card {
+    position: relative; aspect-ratio: 1 / 1.08; border-radius: 14px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    overflow: hidden; text-decoration: none; display: grid; place-items: center;
+    transition: transform 0.18s ease;
+  }
+  .friend-card:active { transform: scale(0.96); }
+  .friend-card img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .friend-blur-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    padding: 8px 8px 7px;
+    background: linear-gradient(180deg, rgba(16, 17, 15, 0.25) 0%, rgba(16, 17, 15, 0.86) 100%);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  .friend-name { font-size: 11.5px; font-weight: 800; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .friend-handle { font-size: 9px; color: rgba(255, 255, 255, 0.72); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .friend-arrow { color: #ff7b89; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .friend-empty {
+    grid-column: 1 / -1;
+    background: var(--panel);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    font: 500 12px var(--mono);
+    color: var(--muted);
+  }
+
   /* 하단 고정 내비게이션 (표지에서는 숨김) */
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -525,6 +556,7 @@
   .toc-overlay.open .toc-row:nth-child(3) { transition-delay: 0.12s; }
   .toc-overlay.open .toc-row:nth-child(4) { transition-delay: 0.16s; }
   .toc-overlay.open .toc-row:nth-child(5) { transition-delay: 0.20s; }
+  .toc-overlay.open .toc-row:nth-child(6) { transition-delay: 0.24s; }
   .toc-row:last-child {
     border-bottom: none;
   }
@@ -542,50 +574,6 @@
   }
   .toc-row.current .toc-en {
     color: var(--green);
-  }
-  .toc-ko {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .toc-row.current .toc-ko {
-    color: rgba(69, 184, 116, 0.85);
-  }
-
-  /* 목차 하단 16:9 와이드 배너 카드 */
-  .toc-banner-card {
-    margin-top: auto;
-    padding-top: 18px;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s,
-                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
-  }
-  .toc-overlay.open .toc-banner-card {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .toc-banner-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 16px;
-    background: var(--panel);
-    border: 1px solid var(--line-green);
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  }
-  .toc-banner-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    position: relative;
-    z-index: 2;
   }
 
   /* 프롬프트 바텀시트 모달 */
@@ -758,6 +746,18 @@
     </div>
     <div class="pair-list" id="pairList"></div>
   </section>
+
+  <!-- 6페이지: 지인 링크 (MY LUV) -->
+  <section class="page" data-page="5">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">CONNECTED ARCHIVES</p>
+        <h2 class="page-title">MY LUV</h2>
+      </div>
+      <span class="pill-badge" id="friendCountBadge">10 LINKS</span>
+    </div>
+    <div class="friend-grid" id="friendGrid"></div>
+  </section>
 </main>
 
 <!-- 하단 고정 네비게이션 (표지에서는 숨김) -->
@@ -777,14 +777,6 @@
       <button type="button" class="toc-close" onclick="closeTocOverlay()" aria-label="목차 닫기">✕</button>
     </div>
     <div class="toc-editorial-list" id="tocList"></div>
-
-    <!-- 하단 16:9 와이드 배너 카드 슬롯 -->
-    <div class="toc-banner-card">
-      <div class="toc-banner-frame">
-        <span class="ph-text">images/menu-banner.jpg (16:9)</span>
-        <img id="menuBannerImg" alt="Menu Banner">
-      </div>
-    </div>
   </div>
 </aside>
 
@@ -829,7 +821,6 @@ function setSmartImg(imgEl, primaryFile, fallbackFile) {
 
 setSmartImg(document.getElementById('coverHeroImg'), 'cover.jpg', 'profile.jpg');
 setSmartImg(document.getElementById('profileImg'), 'profile.jpg', 'main-character.jpg');
-setSmartImg(document.getElementById('menuBannerImg'), 'menu-banner.jpg');
 
 /* 클릭/터치 시 별 폭죽 연출 */
 document.addEventListener('pointerdown', (e) => {
@@ -1005,6 +996,20 @@ const PAIRS = [
   }
 ];
 
+/* 4. 지인 링크 (MY LUV) 데이터 */
+const FRIENDS = [
+  { name: "비지", handle: "@onx0422", url: "https://onx_0422.luv3r.me/", file: "friend-01.jpg" },
+  { name: "시엘", handle: "@Blue_Ciels", url: "https://ciel0923archive.github.io/ciel/#stars", file: "friend-02.jpg" },
+  { name: "가남", handle: "@luvbigganam", url: "https://luvbigganam2.luv3r.me/", file: "friend-03.jpg" },
+  { name: "이오", handle: "@eo___lullu", url: "https://25-0-eoo.naru.pub/Dawn%20Orchid/#", file: "friend-04.jpg" },
+  { name: "노아", handle: "@NoA4489", url: "https://noa4489.luv3r.me/", file: "friend-05.jpg" },
+  { name: "달님", handle: "@dallune1125", url: "https://dallune1125.luv3r.me/", file: "friend-06.jpg" },
+  { name: "도펭", handle: "@ywtycb", url: "https://archive.dopang.workers.dev/", file: "friend-07.jpg" },
+  { name: "청 윤", handle: "@lumi__24", url: "https://yoon.luv3r.me/", file: "friend-08.jpg" },
+  { name: "먐미", handle: "@deary0urcat", url: "https://myammi.luv3r.me/", file: "friend-09.jpg" },
+  { name: "월영", handle: "@_wolyeong_", url: "https://wolyeong-archive.vercel.app/", file: "friend-10.jpg" }
+];
+
 /* 페이지 전환 로직 */
 const pages = Array.from(document.querySelectorAll('.page'));
 const dotsWrap = document.getElementById('dotsWrap');
@@ -1046,11 +1051,12 @@ goPage(0);
 
 /* 풀스크린 에디토리얼 목차(TOC) 오버레이 */
 const TOC_ITEMS = [
-  { idx: 0, en: "COVER", ko: "표지 · THIS IS CORTISOL" },
-  { idx: 1, en: "PERSONAL FILE", ko: "프로필 · 소개" },
-  { idx: 2, en: "MUSIC", ko: "추천 플레이리스트" },
-  { idx: 3, en: "CHARACTERS", ko: "자캐 · 프롬프트" },
-  { idx: 4, en: "PAIR", ko: "페어 · 커플 아카이브" }
+  { idx: 0, en: "COVER" },
+  { idx: 1, en: "PERSONAL FILE" },
+  { idx: 2, en: "MUSIC" },
+  { idx: 3, en: "CHARACTERS" },
+  { idx: 4, en: "PAIR" },
+  { idx: 5, en: "MY LUV" }
 ];
 
 const tocOverlay = document.getElementById('tocOverlay');
@@ -1062,7 +1068,7 @@ function openTocOverlay() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'toc-row' + (item.idx === curPage ? ' current' : '');
-    btn.innerHTML = `<span class="toc-en">${item.en}</span><span class="toc-ko">${item.ko}</span>`;
+    btn.innerHTML = `<span class="toc-en">${item.en}</span>`;
     btn.onclick = () => {
       closeTocOverlay();
       setTimeout(() => goPage(item.idx), 160);
@@ -1154,6 +1160,36 @@ PAIRS.forEach((p, idx) => {
   card.querySelector('.pair-media').onclick = () => openPairModal(idx);
   pairList.appendChild(card);
 });
+
+/* 지인 링크 (MY LUV) 렌더링 */
+const friendGrid = document.getElementById('friendGrid');
+const friendCountBadge = document.getElementById('friendCountBadge');
+friendCountBadge.textContent = `${FRIENDS.length} LINKS`;
+
+if (FRIENDS.length === 0) {
+  friendGrid.innerHTML = `<div class="friend-empty">NO CONNECTED LINKS YET</div>`;
+} else {
+  FRIENDS.forEach(f => {
+    const a = document.createElement('a');
+    a.className = 'friend-card';
+    a.href = f.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `
+      <span class="ph-text">${f.file}</span>
+      <img alt="${f.name}">
+      <div class="friend-blur-bar">
+        <div style="min-width:0">
+          <div class="friend-name">${f.name}</div>
+          <div class="friend-handle">${f.handle}</div>
+        </div>
+        <span class="friend-arrow">↗</span>
+      </div>
+    `;
+    setSmartImg(a.querySelector('img'), f.file);
+    friendGrid.appendChild(a);
+  });
+}
 
 /* 프롬프트 복사 모달 */
 function openCharModal(idx) {
