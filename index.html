@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10110f">
-<title>PROJECT: HORMAO — TOP SECRET</title>
+<title>THIS IS CORTISOL</title>
 <style>
   :root {
     --bg: #10110f;
@@ -82,7 +82,9 @@
     min-height: calc(100dvh - 42px);
     display: flex; flex-direction: column;
   }
-  .app-wrap.cover-mode { padding-bottom: 20px; }
+  .app-wrap.cover-mode {
+    padding: 16px 16px 24px;
+  }
   .page {
     display: none;
     flex-direction: column;
@@ -137,52 +139,90 @@
     color: var(--green);
   }
 
-  /* 1페이지: 파일(폴더) 모양 표지 + 정중앙 배치 */
+  /* 1페이지: 대형 사진 표지 + THIS IS CORTISOL 오버레이 */
   .page[data-page="0"] {
     justify-content: center;
     align-items: center;
+    gap: 14px;
   }
-  .folder-wrap {
+  .cover-hero {
+    position: relative;
     width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--panel-2);
+    border: 1px solid var(--line-green);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+  }
+  .cover-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(
+      180deg,
+      rgba(16, 17, 15, 0.45) 0%,
+      rgba(16, 17, 15, 0.18) 42%,
+      rgba(16, 17, 15, 0.82) 100%
+    );
+    pointer-events: none;
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    padding: 24px 20px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
   }
-  .folder-tab {
-    align-self: flex-start;
-    background: var(--panel);
-    border: 1px solid var(--line-green);
-    border-bottom: none;
-    border-radius: 14px 18px 0 0;
-    padding: 8px 18px 7px;
-    font: 700 11px var(--mono);
-    letter-spacing: 0.1em;
+  .cover-top-label {
+    font: 700 10.5px var(--mono);
+    letter-spacing: 0.16em;
+    color: rgba(242, 240, 236, 0.86);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+  .cover-bottom-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cover-title-overlay {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(44px, 12vw, 60px);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
+  }
+  .cover-title-overlay span {
+    display: block;
     color: var(--green);
-    position: relative;
-    z-index: 2;
-    margin-bottom: -1px;
   }
-  .cover-box {
-    width: 100%;
-    padding: 26px 22px;
-    background: var(--panel);
-    border: 1px solid var(--line-green);
-    border-radius: 0 18px 18px 18px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    display: flex; flex-direction: column; gap: 18px;
-    position: relative;
+  .cover-sub {
+    margin: 0;
+    font: 600 11px var(--mono);
+    letter-spacing: 0.12em;
+    color: rgba(242, 240, 236, 0.78);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
-  .cover-tag { font: 700 11px var(--mono); color: var(--green); letter-spacing: 0.12em; }
-  .cover-title { font-size: 38px; font-weight: 900; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
-  .cover-title span { color: var(--green); display: block; }
-  .cover-meta {
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    padding: 12px 0; display: flex; flex-direction: column; gap: 6px;
-    font: 12px var(--mono); color: var(--muted);
-  }
-  .cover-meta div { display: flex; justify-content: space-between; }
-  .cover-meta strong { color: var(--text); font-weight: 600; }
   .btn-primary {
-    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    width: 100%; padding: 15px; border: none; border-radius: 14px;
     background: var(--green); color: #0c120e;
     font: 800 13px var(--mono); letter-spacing: 0.08em; cursor: pointer;
     transition: transform 0.18s ease, opacity 0.18s ease;
@@ -613,22 +653,21 @@
 </header>
 
 <main class="app-wrap cover-mode" id="appWrap">
-  <!-- 1페이지: 파일(폴더) 모양 표지 -->
+  <!-- 1페이지: 대형 사진 표지 + THIS IS CORTISOL -->
   <section class="page active" data-page="0">
-    <div class="folder-wrap">
-      <div class="folder-tab">FILE // NO. 010</div>
-      <div class="cover-box">
-        <div class="cover-tag">RESTRICTED DOSSIER ACCESS LEVEL 05</div>
-        <h1 class="cover-title">PROJECT:<span>HORMAO</span></h1>
-        <div class="cover-meta">
-          <div><span>CLASSIFICATION</span><strong>TOP SECRET // EYES ONLY</strong></div>
-          <div><span>FILE NO.</span><strong>010</strong></div>
-          <div><span>STATUS</span><strong style="color:var(--green)">CLASSIFIED</strong></div>
+    <div class="cover-hero">
+      <span class="ph-text">images/cover.jpg</span>
+      <img id="coverHeroImg" alt="THIS IS CORTISOL">
+      <div class="cover-scrim"></div>
+      <div class="cover-overlay">
+        <span class="cover-top-label">FILE // NO. 010</span>
+        <div class="cover-bottom-copy">
+          <h1 class="cover-title-overlay">THIS IS<span>CORTISOL</span></h1>
+          <p class="cover-sub">PROJECT: HORMAO // ARCHIVE</p>
         </div>
-        <p style="margin:0;font:11px var(--mono);color:var(--muted)">UNAUTHORIZED ACCESS PROHIBITED</p>
-        <button type="button" class="btn-primary" onclick="goPage(1)">OPEN CLASSIFIED FILE ↗</button>
       </div>
     </div>
+    <button type="button" class="btn-primary" onclick="goPage(1)">ENTER ARCHIVE ↗</button>
   </section>
 
   <!-- 2페이지: PROFILE -->
@@ -788,6 +827,7 @@ function setSmartImg(imgEl, primaryFile, fallbackFile) {
   }
 }
 
+setSmartImg(document.getElementById('coverHeroImg'), 'cover.jpg', 'profile.jpg');
 setSmartImg(document.getElementById('profileImg'), 'profile.jpg', 'main-character.jpg');
 setSmartImg(document.getElementById('menuBannerImg'), 'menu-banner.jpg');
 
@@ -1006,7 +1046,7 @@ goPage(0);
 
 /* 풀스크린 에디토리얼 목차(TOC) 오버레이 */
 const TOC_ITEMS = [
-  { idx: 0, en: "COVER", ko: "표지 · FILE 010" },
+  { idx: 0, en: "COVER", ko: "표지 · THIS IS CORTISOL" },
   { idx: 1, en: "PERSONAL FILE", ko: "프로필 · 소개" },
   { idx: 2, en: "MUSIC", ko: "추천 플레이리스트" },
   { idx: 3, en: "CHARACTERS", ko: "자캐 · 프롬프트" },
