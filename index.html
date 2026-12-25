@@ -200,6 +200,7 @@
     gap: 10px;
   }
   .cover-title-overlay {
+    position: relative;
     margin: 0;
     font-family: var(--display);
     font-size: clamp(44px, 12vw, 60px);
@@ -210,10 +211,48 @@
     text-transform: uppercase;
     text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
   }
-  .cover-title-overlay span {
-    display: block;
+  .cover-title-overlay .glitch-green {
     color: var(--green);
   }
+
+  /* 표지 타이틀 글리치 효과 */
+  .glitch-line {
+    position: relative;
+    display: block;
+  }
+  .glitch-line::before,
+  .glitch-line::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .glitch-line::before {
+    color: var(--pink);
+    text-shadow: -2px 0 var(--pink);
+    animation: glitchA 4.2s infinite steps(1, end);
+  }
+  .glitch-line::after {
+    color: var(--green);
+    text-shadow: 2px 0 var(--green);
+    animation: glitchB 4.2s infinite steps(1, end);
+  }
+  @keyframes glitchA {
+    0%, 86%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+    87% { opacity: 0.85; transform: translate(-3px, 1px); clip-path: inset(15% 0 60% 0); }
+    89% { opacity: 0.7; transform: translate(2px, -1px); clip-path: inset(55% 0 20% 0); }
+    91% { opacity: 0.8; transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
+    93% { opacity: 0; transform: translate(0); }
+  }
+  @keyframes glitchB {
+    0%, 86%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+    87.5% { opacity: 0.8; transform: translate(3px, -1px); clip-path: inset(40% 0 30% 0); }
+    89.5% { opacity: 0.65; transform: translate(-2px, 1px); clip-path: inset(10% 0 70% 0); }
+    91.5% { opacity: 0.75; transform: translate(2px, 0); clip-path: inset(65% 0 10% 0); }
+    93.5% { opacity: 0; transform: translate(0); }
+  }
+
   .cover-sub {
     margin: 0;
     font: 600 11px var(--mono);
@@ -650,7 +689,10 @@
       <div class="cover-overlay">
         <span class="cover-top-label">FILE // NO. 010</span>
         <div class="cover-bottom-copy">
-          <h1 class="cover-title-overlay">THIS IS<span>CORTISOL</span></h1>
+          <h1 class="cover-title-overlay">
+            <span class="glitch-line" data-text="THIS IS">THIS IS</span>
+            <span class="glitch-line glitch-green" data-text="CORTISOL">CORTISOL</span>
+          </h1>
           <p class="cover-sub">PROJECT: HORMAO // ARCHIVE</p>
         </div>
       </div>
