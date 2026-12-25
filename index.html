@@ -166,6 +166,47 @@
     object-fit: cover;
     z-index: 2;
   }
+  /* 표지 사진 글리치 효과 (타이틀과 동일 주기) */
+  .cover-hero img.cover-glitch-copy {
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: 2;
+  }
+  #coverHeroImg {
+    animation: coverImgShake 4.2s infinite steps(1, end);
+  }
+  .cover-glitch-copy.pink {
+    filter: drop-shadow(-3px 0 0 var(--pink)) hue-rotate(300deg) saturate(1.8);
+    animation: coverImgGlitchA 4.2s infinite steps(1, end);
+  }
+  .cover-glitch-copy.green {
+    filter: drop-shadow(3px 0 0 var(--green)) hue-rotate(90deg) saturate(1.8);
+    animation: coverImgGlitchB 4.2s infinite steps(1, end);
+  }
+
+  @keyframes coverImgShake {
+    0%, 86%, 100% { transform: translate(0); filter: none; }
+    87% { transform: translate(-2px, 1px); filter: contrast(1.15); }
+    89% { transform: translate(3px, -1px); filter: brightness(1.12); }
+    91% { transform: translate(-1px, 0); filter: contrast(1.08); }
+    93% { transform: translate(0); filter: none; }
+  }
+  @keyframes coverImgGlitchA {
+    0%, 86%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+    87% { opacity: 0.65; transform: translate(-6px, 0); clip-path: inset(12% 0 68% 0); }
+    89% { opacity: 0.55; transform: translate(5px, -1px); clip-path: inset(52% 0 22% 0); }
+    91% { opacity: 0.6; transform: translate(-4px, 1px); clip-path: inset(28% 0 46% 0); }
+    93% { opacity: 0; transform: translate(0); }
+  }
+  @keyframes coverImgGlitchB {
+    0%, 86%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+    87.5% { opacity: 0.6; transform: translate(6px, 0); clip-path: inset(38% 0 36% 0); }
+    89.5% { opacity: 0.5; transform: translate(-5px, 1px); clip-path: inset(18% 0 60% 0); }
+    91.5% { opacity: 0.55; transform: translate(4px, 0); clip-path: inset(70% 0 12% 0); }
+    93.5% { opacity: 0; transform: translate(0); }
+  }
+
   .cover-scrim {
     position: absolute;
     inset: 0;
@@ -685,6 +726,8 @@
     <div class="cover-hero">
       <span class="ph-text">images/cover.jpg</span>
       <img id="coverHeroImg" alt="THIS IS CORTISOL">
+      <img id="coverGlitchPink" class="cover-glitch-copy pink" alt="" aria-hidden="true">
+      <img id="coverGlitchGreen" class="cover-glitch-copy green" alt="" aria-hidden="true">
       <div class="cover-scrim"></div>
       <div class="cover-overlay">
         <span class="cover-top-label">FILE // NO. 010</span>
@@ -862,6 +905,8 @@ function setSmartImg(imgEl, primaryFile, fallbackFile) {
 }
 
 setSmartImg(document.getElementById('coverHeroImg'), 'cover.jpg', 'profile.jpg');
+setSmartImg(document.getElementById('coverGlitchPink'), 'cover.jpg', 'profile.jpg');
+setSmartImg(document.getElementById('coverGlitchGreen'), 'cover.jpg', 'profile.jpg');
 setSmartImg(document.getElementById('profileImg'), 'profile.jpg', 'main-character.jpg');
 
 /* 클릭/터치 시 별 폭죽 연출 */
