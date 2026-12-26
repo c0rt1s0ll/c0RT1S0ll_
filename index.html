@@ -41,6 +41,7 @@
     white-space: nowrap;
     min-height: 42px;
   }
+  .sys-bar.hidden { display: none; }
   .sys-left {
     color: var(--green);
     white-space: nowrap;
@@ -84,6 +85,11 @@
   }
   .app-wrap.cover-mode {
     padding: 16px 16px 24px;
+  }
+  .app-wrap.outro-mode {
+    max-width: none;
+    padding: 0;
+    min-height: 100dvh;
   }
   .page {
     display: none;
@@ -256,7 +262,7 @@
     color: var(--green);
   }
 
-  /* 표지 타이틀 글리치 효과 */
+  /* 글리치 효과 (표지 & 아웃트로 공용) */
   .glitch-line {
     position: relative;
     display: block;
@@ -512,7 +518,82 @@
     color: var(--muted);
   }
 
-  /* 하단 고정 내비게이션 (표지에서는 숨김) */
+  /* 7페이지: 풀스크린 아웃트로 (40% 화이트 오버레이 + GOOD BYE R BACK 글리치) */
+  .page[data-page="6"] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    width: 100vw;
+    height: 100dvh;
+    gap: 0;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .outro-full {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .outro-full img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .outro-white-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+  }
+  .outro-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    pointer-events: none;
+  }
+  .outro-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(46px, 14vw, 84px);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    color: #10110f;
+    text-transform: uppercase;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+  }
+  .outro-title .glitch-line::before {
+    color: #e84b86;
+    text-shadow: -3px 0 #e84b86;
+  }
+  .outro-title .glitch-line::after {
+    color: var(--green);
+    text-shadow: 3px 0 var(--green);
+  }
+  .outro-hint {
+    margin: 0;
+    font: 700 11px var(--mono);
+    letter-spacing: 0.16em;
+    color: rgba(16, 17, 15, 0.72);
+    text-transform: uppercase;
+  }
+
+  /* 하단 고정 내비게이션 (표지·아웃트로에서는 숨김) */
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     background: rgba(16, 17, 15, 0.92); backdrop-filter: blur(8px);
@@ -534,10 +615,10 @@
   .nav-btn:disabled { opacity: 0.28; pointer-events: none; }
   .dots { display: flex; gap: 6px; align-items: center; }
   .dot {
-    width: 18px; height: 4px; border-radius: 99px;
+    width: 16px; height: 4px; border-radius: 99px;
     background: rgba(255, 255, 255, 0.18); cursor: pointer; transition: background 0.25s ease, width 0.25s ease;
   }
-  .dot.active { background: var(--green); width: 24px; }
+  .dot.active { background: var(--green); width: 22px; }
 
   /* 풀스크린 에디토리얼 목차 오버레이 */
   .toc-overlay {
@@ -637,6 +718,7 @@
   .toc-overlay.open .toc-row:nth-child(4) { transition-delay: 0.16s; }
   .toc-overlay.open .toc-row:nth-child(5) { transition-delay: 0.20s; }
   .toc-overlay.open .toc-row:nth-child(6) { transition-delay: 0.24s; }
+  .toc-overlay.open .toc-row:nth-child(7) { transition-delay: 0.28s; }
   .toc-row:last-child {
     border-bottom: none;
   }
@@ -714,7 +796,7 @@
 </head>
 <body>
 
-<header class="sys-bar">
+<header class="sys-bar" id="sysBar">
   <span class="sys-left">PROJECT: HORMAO // ARCHIVE SYSTEM</span>
   <span class="sys-right" id="sysOnline"><span class="sys-dot"></span>SYSTEM ONLINE</span>
   <button type="button" class="menu-btn hidden" id="menuBtn" onclick="openTocOverlay()" aria-label="목차 열기">☰</button>
@@ -839,13 +921,29 @@
         <p class="eyebrow">CONNECTED ARCHIVES</p>
         <h2 class="page-title">MY LUV</h2>
       </div>
-      <span class="pill-badge" id="friendCountBadge">10 LINKS</span>
+      <span class="pill-badge" id="friendCountBadge">11 LINKS</span>
     </div>
     <div class="friend-grid" id="friendGrid"></div>
   </section>
+
+  <!-- 7페이지: 풀스크린 아웃트로 (아무 곳이나 클릭 시 표지로 이동) -->
+  <section class="page" data-page="6" onclick="goPage(0)" aria-label="표지로 돌아가기">
+    <div class="outro-full">
+      <span class="ph-text">images/outro.jpg</span>
+      <img id="outroImg" alt="GOOD BYE R BACK">
+      <div class="outro-white-veil"></div>
+      <div class="outro-content">
+        <h2 class="outro-title">
+          <span class="glitch-line" data-text="GOOD BYE">GOOD BYE</span>
+          <span class="glitch-line" data-text="R BACK">R BACK</span>
+        </h2>
+        <p class="outro-hint">TAP ANYWHERE TO RETURN</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- 하단 고정 네비게이션 (표지에서는 숨김) -->
+<!-- 하단 고정 네비게이션 (표지·아웃트로에서는 숨김) -->
 <nav class="bottom-nav hidden" id="bottomNav">
   <div class="bottom-inner">
     <button type="button" class="nav-btn" id="prevBtn" onclick="goPage(curPage - 1)">← BACK</button>
@@ -908,6 +1006,7 @@ setSmartImg(document.getElementById('coverHeroImg'), 'cover.jpg', 'profile.jpg')
 setSmartImg(document.getElementById('coverGlitchPink'), 'cover.jpg', 'profile.jpg');
 setSmartImg(document.getElementById('coverGlitchGreen'), 'cover.jpg', 'profile.jpg');
 setSmartImg(document.getElementById('profileImg'), 'profile.jpg', 'main-character.jpg');
+setSmartImg(document.getElementById('outroImg'), 'outro.jpg', 'cover.jpg');
 
 /* 클릭/터치 시 별 폭죽 연출 */
 document.addEventListener('pointerdown', (e) => {
@@ -1094,7 +1193,8 @@ const FRIENDS = [
   { name: "도펭", handle: "@ywtycb", url: "https://archive.dopang.workers.dev/", file: "friend-07.jpg" },
   { name: "청 윤", handle: "@lumi__24", url: "https://yoon.luv3r.me/", file: "friend-08.jpg" },
   { name: "먐미", handle: "@deary0urcat", url: "https://myammi.luv3r.me/", file: "friend-09.jpg" },
-  { name: "월영", handle: "@_wolyeong_", url: "https://wolyeong-archive.vercel.app/", file: "friend-10.jpg" }
+  { name: "월영", handle: "@_wolyeong_", url: "https://wolyeong-archive.vercel.app/", file: "friend-10.jpg" },
+  { name: "허거덩", handle: "@ouoeeee0", url: "https://ouoeeee.github.io/leo/", file: "friend-11.jpg" }
 ];
 
 /* 페이지 전환 로직 */
@@ -1102,8 +1202,10 @@ const pages = Array.from(document.querySelectorAll('.page'));
 const dotsWrap = document.getElementById('dotsWrap');
 const bottomNav = document.getElementById('bottomNav');
 const appWrap = document.getElementById('appWrap');
+const sysBar = document.getElementById('sysBar');
 const sysOnline = document.getElementById('sysOnline');
 const menuBtn = document.getElementById('menuBtn');
+const OUTRO_IDX = pages.length - 1;
 let curPage = 0;
 
 pages.forEach((_, idx) => {
@@ -1125,10 +1227,14 @@ function goPage(idx) {
   Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === curPage));
 
   const isCover = curPage === 0;
-  bottomNav.classList.toggle('hidden', isCover);
+  const isOutro = curPage === OUTRO_IDX;
+
+  sysBar.classList.toggle('hidden', isOutro);
+  bottomNav.classList.toggle('hidden', isCover || isOutro);
   appWrap.classList.toggle('cover-mode', isCover);
+  appWrap.classList.toggle('outro-mode', isOutro);
   sysOnline.classList.toggle('hidden', !isCover);
-  menuBtn.classList.toggle('hidden', isCover);
+  menuBtn.classList.toggle('hidden', isCover || isOutro);
 
   document.getElementById('prevBtn').disabled = curPage === 0;
   document.getElementById('nextBtn').disabled = curPage === pages.length - 1;
@@ -1143,7 +1249,8 @@ const TOC_ITEMS = [
   { idx: 2, en: "MUSIC" },
   { idx: 3, en: "CHARACTERS" },
   { idx: 4, en: "PAIR" },
-  { idx: 5, en: "MY LUV" }
+  { idx: 5, en: "MY LUV" },
+  { idx: 6, en: "OUTRO" }
 ];
 
 const tocOverlay = document.getElementById('tocOverlay');
