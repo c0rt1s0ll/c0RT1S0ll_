@@ -1154,9 +1154,9 @@ function goPage(idx) {
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   prevBtn.disabled = curPage === 0;
-  prevBtn.style.visibility = isMyLuv ? 'hidden' : 'visible';
-  prevBtn.style.pointerEvents = isMyLuv ? 'none' : 'auto';
   nextBtn.disabled = curPage === pages.length - 1;
+  nextBtn.style.visibility = isMyLuv ? 'hidden' : 'visible';
+  nextBtn.style.pointerEvents = isMyLuv ? 'none' : 'auto';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 goPage(0);
