@@ -1143,6 +1143,7 @@ function goPage(idx) {
   Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === curPage));
 
   const isCover = curPage === 0;
+  const isMyLuv = curPage === 5;
 
   sysBar.classList.toggle('hidden', isCover);
   bottomNav.classList.toggle('hidden', isCover);
@@ -1150,8 +1151,12 @@ function goPage(idx) {
   sysOnline.classList.toggle('hidden', !isCover);
   menuBtn.classList.toggle('hidden', isCover);
 
-  document.getElementById('prevBtn').disabled = curPage === 0;
-  document.getElementById('nextBtn').disabled = curPage === pages.length - 1;
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  prevBtn.disabled = curPage === 0;
+  prevBtn.style.visibility = isMyLuv ? 'hidden' : 'visible';
+  prevBtn.style.pointerEvents = isMyLuv ? 'none' : 'auto';
+  nextBtn.disabled = curPage === pages.length - 1;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 goPage(0);
